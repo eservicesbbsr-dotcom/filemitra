@@ -155,8 +155,6 @@ main{padding:26px 20px 60px}
   color:#1d4ed8;
   font-weight:650;
 }
-
-/* Improved mobile file upload area */
 .drop{
   display:flex;
   flex-direction:column;
@@ -219,6 +217,7 @@ select,input[type=number],input[type=text]{
   background:white;
   color:var(--ink);
   font:inherit;
+  max-width:100%;
 }
 .btn{
   border:0;
@@ -243,8 +242,6 @@ select,input[type=number],input[type=text]{
 .status.show{display:block}
 .status.good{background:#f0fdf4;color:#166534}
 .status.bad{background:#fef2f2;color:#991b1b}
-
-/* Improved selected-file list */
 .filelist{
   margin-top:12px;
   color:#475569;
@@ -269,6 +266,40 @@ select,input[type=number],input[type=text]{
 .fileitem span:last-child{
   flex:0 0 auto;
   white-space:nowrap;
+}
+
+/* PDF page preview */
+.pdf-preview{
+  margin-top:18px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(125px,1fr));
+  gap:12px;
+}
+.pdf-page{
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:9px;
+  background:#f8fafc;
+  min-width:0;
+}
+.pdf-page canvas{
+  width:100%;
+  height:auto;
+  display:block;
+  background:white;
+  border:1px solid #e2e8f0;
+}
+.pdf-page label{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:13px;
+  margin-top:8px;
+  font-weight:600;
+}
+.pdf-page input{
+  width:16px;
+  height:16px;
 }
 .privacy{
   margin-top:20px;
@@ -347,11 +378,11 @@ footer{
       <h3>Extract PDF Pages</h3>
       <p>Save selected pages as a new PDF</p>
     </button>
-<button class="card tool" data-tool="pdf-rotate">
-  <span class="ico">↻</span>
-  <h3>Rotate PDF</h3>
-  <p>Rotate PDF pages by 90°, 180° or 270°</p>
-</button>
+    <button class="card tool" data-tool="pdf-rotate">
+      <span class="ico">↻</span>
+      <h3>Rotate PDF</h3>
+      <p>Preview and rotate selected PDF pages</p>
+    </button>
     <div class="card">
       <span class="ico">▶</span>
       <h3>Video tools</h3>
@@ -438,34 +469,56 @@ footer{
     </div>
 
     <div id="pdfControls" class="hidden">
+
       <div class="controls hidden" id="mergeControls">
         <div class="field">
           <label>PDF files</label>
           <span style="font-size:13px;color:#64748b">Select at least 2 PDFs, in merge order</span>
         </div>
       </div>
-      <div class="controls hidden" id="splitControls">
-<div class="controls hidden" id="rotateControls">
-  <div class="field">
-    <label for="rotation">Rotation angle</label>
-    <select id="rotation">
-      <option value="90">90° clockwise</option>
-      <option value="180">180°</option>
-      <option value="270">270° clockwise</option>
-    </select>
-  </div>
-</div>
 
+      <div class="controls hidden" id="splitControls">
         <div class="field">
           <label for="pages">Pages to extract</label>
           <input id="pages" type="text" placeholder="e.g. 1,3-5">
         </div>
-        <span style="font-size:12px;color:#64748b">Page numbers start at 1. Example: 1,3-5</span>
+        <span style="font-size:12px;color:#64748b">
+          Page numbers start at 1. Example: 1,3-5
+        </span>
       </div>
+
+      <div class="controls hidden" id="rotateControls">
+        <div class="field">
+          <label for="rotation">Rotation angle</label>
+          <select id="rotation">
+            <option value="90">90° clockwise</option>
+            <option value="180">180°</option>
+            <option value="270">270° clockwise</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="rotatePages">Pages to rotate</label>
+          <input id="rotatePages" type="text" value="all" placeholder="all or 1,3-5">
+        </div>
+
+        <span style="font-size:12px;color:#64748b">
+          Enter all, individual pages, or ranges.
+        </span>
+      </div>
+
       <div class="controls">
         <button class="btn" id="processPdf" disabled>Process PDF</button>
         <button class="btn secondary" id="clearPdf" type="button">Clear</button>
       </div>
+    </div>
+
+    <div id="pdfPreviewSection" class="hidden">
+      <h3 style="margin:20px 0 5px">PDF Page Preview</h3>
+      <p style="font-size:13px;color:#64748b;margin:0">
+        Select the pages you want to rotate. You can also enter page numbers above.
+      </p>
+      <div id="pdfPreview" class="pdf-preview"></div>
     </div>
 
     <div class="status" id="status" role="status"></div>
@@ -480,17 +533,23 @@ footer{
   © <span id="year"></span> FileMitra · Built for simple, private file tools
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 
 <script>
-
 const $=id=>document.getElementById(id);
 
 let currentTool='image-compress';
 let imageFiles=[];
 let pdfFiles=[];
+let previewToken=0;
 
 $('year').textContent=new Date().getFullYear();
+
+if(window.pdfjsLib){
+  pdfjsLib.GlobalWorkerOptions.workerSrc=
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
 
 const toolInfo={
   'image-compress':['Image Compressor','Reduce image file size by adjusting quality and output format.'],
@@ -498,7 +557,7 @@ const toolInfo={
   'image-resize':['Image Resizer','Resize images to the dimensions you need.'],
   'pdf-merge':['Merge PDF','Combine two or more PDF files into one document.'],
   'pdf-split':['Extract PDF Pages','Select page numbers or ranges to create a new PDF.'],
-  'pdf-rotate':['Rotate PDF','Rotate PDF pages by 90°, 180° or 270°.']
+  'pdf-rotate':['Rotate PDF','Preview and rotate selected PDF pages.']
 };
 
 function setTool(tool){
@@ -568,12 +627,17 @@ function showStatus(msg,type=''){
 function clearAll(){
   imageFiles=[];
   pdfFiles=[];
+  previewToken++;
 
   $('fileInput').value='';
   $('fileList').textContent='No files selected';
 
   $('processImages').disabled=true;
   $('processPdf').disabled=true;
+
+  $('pdfPreview').innerHTML='';
+  $('pdfPreviewSection').classList.add('hidden');
+  $('rotatePages').value='all';
 
   $('status').className='status';
 }
@@ -587,7 +651,7 @@ $('fileInput').addEventListener('change',e=>{
   loadFiles(e.target.files);
 });
 
-function loadFiles(files){
+async function loadFiles(files){
 
   if(currentTool.startsWith('pdf-')){
     pdfFiles=[...files].filter(f=>
@@ -597,7 +661,7 @@ function loadFiles(files){
 
     if(currentTool==='pdf-rotate' && pdfFiles.length>1){
       pdfFiles=pdfFiles.slice(0,1);
-      showStatus('Rotate PDF supports one PDF at a time. The first selected file will be used.','');
+      showStatus('Only one PDF can be rotated at a time. The first selected file will be used.','');
     }
 
   }else{
@@ -622,6 +686,99 @@ function loadFiles(files){
 
   if(files.length && !arr.length){
     showStatus('No supported files found. Please choose a supported file.','bad');
+  }
+
+  if(currentTool==='pdf-rotate' && pdfFiles.length===1){
+    await renderPdfPreview(pdfFiles[0]);
+  }else{
+    $('pdfPreviewSection').classList.add('hidden');
+    $('pdfPreview').innerHTML='';
+  }
+}
+
+async function renderPdfPreview(file){
+
+  const token=++previewToken;
+  const container=$('pdfPreview');
+
+  container.innerHTML='Loading PDF pages...';
+  $('pdfPreviewSection').classList.remove('hidden');
+
+  try{
+    if(!window.pdfjsLib){
+      throw new Error('PDF preview engine did not load. Check internet.');
+    }
+
+    const data=await file.arrayBuffer();
+
+    const pdf=await pdfjsLib.getDocument({
+      data:new Uint8Array(data)
+    }).promise;
+
+    if(token!==previewToken)return;
+
+    container.innerHTML='';
+
+    for(let i=1;i<=pdf.numPages;i++){
+
+      if(token!==previewToken)return;
+
+      const page=await pdf.getPage(i);
+      const viewport=page.getViewport({scale:0.35});
+
+      const card=document.createElement('div');
+      card.className='pdf-page';
+
+      const canvas=document.createElement('canvas');
+      const context=canvas.getContext('2d');
+
+      canvas.width=Math.ceil(viewport.width);
+      canvas.height=Math.ceil(viewport.height);
+
+      const label=document.createElement('label');
+      const checkbox=document.createElement('input');
+
+      checkbox.type='checkbox';
+      checkbox.checked=true;
+      checkbox.value=i;
+
+      label.appendChild(checkbox);
+      label.appendChild(document.createTextNode(' Page '+i));
+
+      checkbox.addEventListener('change',()=>{
+        const checked=[
+          ...container.querySelectorAll('.pdf-page input:checked')
+        ].map(x=>Number(x.value));
+
+        $('rotatePages').value=checked.length
+          ?checked.join(',')
+          :'';
+      });
+
+      card.appendChild(canvas);
+      card.appendChild(label);
+      container.appendChild(card);
+
+      await page.render({
+        canvasContext:context,
+        viewport
+      }).promise;
+    }
+
+    if(token!==previewToken)return;
+
+    $('rotatePages').value='all';
+
+    showStatus(
+      `PDF loaded successfully. ${pdf.numPages} page(s) available for preview.`,
+      'good'
+    );
+
+  }catch(e){
+    if(token===previewToken){
+      container.innerHTML='';
+      showStatus('Could not preview PDF: '+e.message,'bad');
+    }
   }
 }
 
@@ -804,6 +961,44 @@ $('processImages').onclick=async()=>{
   }
 };
 
+// PAGE SELECTION HELPER
+function getSelectedPageIndexes(value,total){
+
+  value=value.trim().toLowerCase();
+
+  if(value==='all'){
+    return Array.from({length:total},(_,i)=>i);
+  }
+
+  if(!value){
+    throw new Error('Enter the pages to rotate.');
+  }
+
+  const indexes=new Set();
+
+  for(const part of value.split(',')){
+
+    const match=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+
+    if(!match){
+      throw new Error('Invalid pages. Use all, 1,3 or 2-5.');
+    }
+
+    const start=Number(match[1]);
+    const end=Number(match[2]||match[1]);
+
+    if(start<1||end<start||end>total){
+      throw new Error(`Invalid page range. This PDF has ${total} pages.`);
+    }
+
+    for(let p=start;p<=end;p++){
+      indexes.add(p-1);
+    }
+  }
+
+  return [...indexes].sort((a,b)=>a-b);
+}
+
 // PDF PROCESSING
 $('processPdf').onclick=async()=>{
   const btn=$('processPdf');
@@ -849,10 +1044,9 @@ $('processPdf').onclick=async()=>{
         `Successfully merged ${pdfFiles.length} PDF files.`,
         'good'
       );
-
     }
 
-    // ROTATE PDF
+    // ROTATE SELECTED PDF PAGES
     else if(currentTool==='pdf-rotate'){
 
       if(pdfFiles.length!==1){
@@ -866,11 +1060,24 @@ $('processPdf').onclick=async()=>{
       const angle=Number($('rotation').value);
 
       if(![90,180,270].includes(angle)){
-        throw new Error('Please select a valid rotation angle.');
+        throw new Error('Select a valid rotation angle.');
       }
 
-      pdf.getPages().forEach(page=>{
+      const pages=pdf.getPages();
+
+      const indexes=getSelectedPageIndexes(
+        $('rotatePages').value,
+        pages.length
+      );
+
+      if(!indexes.length){
+        throw new Error('Select at least one page.');
+      }
+
+      indexes.forEach(index=>{
+        const page=pages[index];
         const current=page.getRotation().angle;
+
         const newAngle=((current+angle)%360+360)%360;
 
         page.setRotation(PDFLib.degrees(newAngle));
@@ -884,10 +1091,9 @@ $('processPdf').onclick=async()=>{
       );
 
       showStatus(
-        `Successfully rotated all ${pdf.getPageCount()} PDF pages by ${angle}°. Your rotated PDF has been downloaded.`,
+        `Successfully rotated ${indexes.length} of ${pages.length} pages by ${angle}°. Your updated PDF has been downloaded.`,
         'good'
       );
-
     }
 
     // EXTRACT PDF PAGES
