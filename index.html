@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,186 +7,806 @@
 <meta name="theme-color" content="#172554">
 <title>FileMitra — Convert. Compress. Simplify.</title>
 <meta name="description" content="Free online file tools to compress and convert images and manage PDF files.">
+
 <style>
-:root{--navy:#172554;--blue:#2563eb;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--white:#fff;--green:#15803d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:var(--navy);color:white;padding:16px 20px}.wrap{max-width:1080px;margin:auto}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:12px;background:#3b82f6;display:grid;place-items:center;font-size:21px}
-.tag{font-size:12px;color:#dbeafe;border:1px solid #52658f;border-radius:99px;padding:4px 9px}
-.hero{padding:42px 20px 30px;background:linear-gradient(135deg,#172554,#1e40af);color:white}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 12px;letter-spacing:-1.4px}.hero p{max-width:650px;color:#dbeafe;margin:0;font-size:17px}
-main{padding:26px 20px 60px}.section-title{font-size:21px;margin:0 0 14px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;text-align:left;box-shadow:0 2px 8px #0f172a08}
-.tool{cursor:pointer;transition:.15s}.tool:hover{border-color:#93c5fd;transform:translateY(-2px)}.tool.active{border:2px solid var(--blue);padding:16px;background:#eff6ff}
-.ico{width:42px;height:42px;border-radius:12px;background:#eff6ff;color:#1d4ed8;display:grid;place-items:center;font-size:22px;margin-bottom:10px}
-.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}.soon{display:inline-block;margin-top:10px;font-size:11px;color:#64748b;background:#f1f5f9;padding:3px 8px;border-radius:99px}
-.workspace{margin-top:24px;background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 28px #0f172a0a}
-.workspace h2{margin:0 0 4px;font-size:22px}.sub{color:var(--muted);margin:0 0 18px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.tab{border:1px solid var(--line);background:white;border-radius:9px;padding:8px 12px;cursor:pointer}.tab.active{background:#dbeafe;border-color:#93c5fd;color:#1d4ed8;font-weight:650}
-.drop{border:2px dashed #94a3b8;background:#f8fafc;border-radius:14px;padding:26px;text-align:center;cursor:pointer}.drop.drag{background:#eff6ff;border-color:#2563eb}.drop strong{display:block;font-size:16px}.drop small{color:var(--muted)}
-input[type=file]{display:none}.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:16px}.field{display:flex;flex-direction:column;gap:5px;min-width:140px}.field label{font-size:13px;color:#475569;font-weight:600}select,input[type=number],input[type=text]{border:1px solid #cbd5e1;border-radius:9px;padding:10px;background:white;color:var(--ink);font:inherit}
-.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:white;font-weight:700;cursor:pointer}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.secondary{background:#e2e8f0;color:#1e293b}
-.status{margin-top:14px;padding:11px 13px;border-radius:10px;background:#f1f5f9;color:#334155;display:none;white-space:pre-wrap}.status.show{display:block}.status.good{background:#f0fdf4;color:#166534}.status.bad{background:#fef2f2;color:#991b1b}
-.filelist{margin-top:12px;color:#475569;font-size:13px}.fileitem{padding:7px 0;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;gap:10px}
-.privacy{margin-top:20px;background:#ecfdf5;border:1px solid #bbf7d0;border-radius:12px;padding:13px;color:#166534;font-size:13px}
-footer{padding:24px 20px;text-align:center;color:var(--muted);font-size:13px}
+:root{
+  --navy:#172554;
+  --blue:#2563eb;
+  --ink:#172033;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --bg:#f8fafc;
+  --white:#fff;
+  --green:#15803d;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:16px 20px;
+}
+.wrap{max-width:1080px;margin:auto}
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  font-size:22px;
+  letter-spacing:-.5px;
+}
+.logo{
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  background:#3b82f6;
+  display:grid;
+  place-items:center;
+  font-size:21px;
+}
+.tag{
+  font-size:12px;
+  color:#dbeafe;
+  border:1px solid #52658f;
+  border-radius:99px;
+  padding:4px 9px;
+}
+.hero{
+  padding:42px 20px 30px;
+  background:linear-gradient(135deg,#172554,#1e40af);
+  color:white;
+}
+.hero h1{
+  font-size:clamp(30px,5vw,48px);
+  line-height:1.1;
+  margin:0 0 12px;
+  letter-spacing:-1.4px;
+}
+.hero p{
+  max-width:650px;
+  color:#dbeafe;
+  margin:0;
+  font-size:17px;
+}
+main{padding:26px 20px 60px}
+.section-title{font-size:21px;margin:0 0 14px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+.card{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:17px;
+  text-align:left;
+  box-shadow:0 2px 8px #0f172a08;
+}
+.tool{cursor:pointer;transition:.15s}
+.tool:hover{
+  border-color:#93c5fd;
+  transform:translateY(-2px);
+}
+.tool.active{
+  border:2px solid var(--blue);
+  padding:16px;
+  background:#eff6ff;
+}
+.ico{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:#eff6ff;
+  color:#1d4ed8;
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  margin-bottom:10px;
+}
+.card h3{margin:0 0 4px;font-size:16px}
+.card p{margin:0;color:var(--muted);font-size:13px}
+.soon{
+  display:inline-block;
+  margin-top:10px;
+  font-size:11px;
+  color:#64748b;
+  background:#f1f5f9;
+  padding:3px 8px;
+  border-radius:99px;
+}
+.workspace{
+  margin-top:24px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 8px 28px #0f172a0a;
+}
+.workspace h2{margin:0 0 4px;font-size:22px}
+.sub{color:var(--muted);margin:0 0 18px}
+.tabs{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:12px 0 18px;
+}
+.tab{
+  border:1px solid var(--line);
+  background:white;
+  border-radius:9px;
+  padding:8px 12px;
+  cursor:pointer;
+}
+.tab.active{
+  background:#dbeafe;
+  border-color:#93c5fd;
+  color:#1d4ed8;
+  font-weight:650;
+}
+
+/* Improved mobile file upload area */
+.drop{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  min-width:0;
+  min-height:140px;
+  padding:24px 16px;
+  border:2px dashed #94a3b8;
+  background:#f8fafc;
+  border-radius:14px;
+  text-align:center;
+  cursor:pointer;
+  overflow-wrap:anywhere;
+}
+.drop.drag{
+  background:#eff6ff;
+  border-color:#2563eb;
+}
+.drop strong{
+  display:block;
+  max-width:100%;
+  font-size:16px;
+  line-height:1.4;
+  margin:0;
+  overflow-wrap:anywhere;
+}
+.drop small{
+  display:block;
+  max-width:100%;
+  color:var(--muted);
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+input[type=file]{display:none}
+.controls{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  align-items:end;
+  margin-top:16px;
+}
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:140px;
+}
+.field label{
+  font-size:13px;
+  color:#475569;
+  font-weight:600;
+}
+select,input[type=number],input[type=text]{
+  border:1px solid #cbd5e1;
+  border-radius:9px;
+  padding:10px;
+  background:white;
+  color:var(--ink);
+  font:inherit;
+}
+.btn{
+  border:0;
+  border-radius:10px;
+  padding:11px 16px;
+  background:var(--blue);
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.secondary{background:#e2e8f0;color:#1e293b}
+.status{
+  margin-top:14px;
+  padding:11px 13px;
+  border-radius:10px;
+  background:#f1f5f9;
+  color:#334155;
+  display:none;
+  white-space:pre-wrap;
+}
+.status.show{display:block}
+.status.good{background:#f0fdf4;color:#166534}
+.status.bad{background:#fef2f2;color:#991b1b}
+
+/* Improved selected-file list */
+.filelist{
+  margin-top:12px;
+  color:#475569;
+  font-size:13px;
+  min-width:0;
+  overflow:hidden;
+}
+.fileitem{
+  padding:8px 0;
+  border-bottom:1px solid #f1f5f9;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:8px;
+  min-width:0;
+}
+.fileitem span:first-child{
+  min-width:0;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+.fileitem span:last-child{
+  flex:0 0 auto;
+  white-space:nowrap;
+}
+.privacy{
+  margin-top:20px;
+  background:#ecfdf5;
+  border:1px solid #bbf7d0;
+  border-radius:12px;
+  padding:13px;
+  color:#166534;
+  font-size:13px;
+}
+footer{
+  padding:24px 20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
 .hidden{display:none!important}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:34px}}
-@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:9px}.card{padding:13px}.workspace{padding:16px}.controls .field{flex:1 1 42%}.nav{align-items:flex-start}.tag{display:none}}
+
+@media(max-width:760px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{padding-top:34px}
+}
+@media(max-width:480px){
+  .grid{grid-template-columns:1fr 1fr;gap:9px}
+  .card{padding:13px}
+  .workspace{padding:16px}
+  .controls .field{flex:1 1 42%}
+  .nav{align-items:flex-start}
+  .tag{display:none}
+  .drop{min-height:145px;padding:24px 12px}
+}
 </style>
 </head>
+
 <body>
-<header><div class="wrap nav"><div class="brand"><span class="logo">▧</span> FileMitra</div><span class="tag">Free online file tools</span></div></header>
-<section class="hero"><div class="wrap"><h1>Convert. Compress.<br>Simplify.</h1><p>Simple tools to work with your images and PDF files. No account needed. Your files are processed in your browser.</p></div></section>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="logo">▧</span> FileMitra</div>
+    <span class="tag">Free online file tools</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Convert. Compress.<br>Simplify.</h1>
+    <p>Simple tools to work with your images and PDF files. No account needed. Your files are processed in your browser.</p>
+  </div>
+</section>
+
 <main class="wrap">
   <h2 class="section-title">Choose a tool</h2>
+
   <div class="grid" id="toolGrid">
-    <button class="card tool active" data-tool="image-compress"><span class="ico">▧</span><h3>Image Compressor</h3><p>Reduce JPG, PNG and WebP file size</p></button>
-    <button class="card tool" data-tool="image-convert"><span class="ico">⇄</span><h3>Image Converter</h3><p>Convert JPG, PNG and WebP formats</p></button>
-    <button class="card tool" data-tool="image-resize"><span class="ico">↗</span><h3>Image Resizer</h3><p>Change image width and height</p></button>
-    <button class="card tool" data-tool="pdf-merge"><span class="ico">▤</span><h3>Merge PDF</h3><p>Combine multiple PDF files</p></button>
-    <button class="card tool" data-tool="pdf-split"><span class="ico">▥</span><h3>Extract PDF Pages</h3><p>Save selected pages as a new PDF</p></button>
-    <div class="card"><span class="ico">▶</span><h3>Video tools</h3><p>Compression and conversion</p><span class="soon">Coming next</span></div>
-    <div class="card"><span class="ico">♫</span><h3>Audio tools</h3><p>Audio conversion and compression</p><span class="soon">Coming next</span></div>
-    <div class="card"><span class="ico">▧</span><h3>Document tools</h3><p>Word, PDF and document conversion</p><span class="soon">Coming next</span></div>
-    <div class="card"><span class="ico">⚙</span><h3>More utilities</h3><p>Batch tools and file information</p><span class="soon">Coming next</span></div>
+    <button class="card tool active" data-tool="image-compress">
+      <span class="ico">▧</span>
+      <h3>Image Compressor</h3>
+      <p>Reduce JPG, PNG and WebP file size</p>
+    </button>
+    <button class="card tool" data-tool="image-convert">
+      <span class="ico">⇄</span>
+      <h3>Image Converter</h3>
+      <p>Convert JPG, PNG and WebP formats</p>
+    </button>
+    <button class="card tool" data-tool="image-resize">
+      <span class="ico">↗</span>
+      <h3>Image Resizer</h3>
+      <p>Change image width and height</p>
+    </button>
+    <button class="card tool" data-tool="pdf-merge">
+      <span class="ico">▤</span>
+      <h3>Merge PDF</h3>
+      <p>Combine multiple PDF files</p>
+    </button>
+    <button class="card tool" data-tool="pdf-split">
+      <span class="ico">▥</span>
+      <h3>Extract PDF Pages</h3>
+      <p>Save selected pages as a new PDF</p>
+    </button>
+    <div class="card">
+      <span class="ico">▶</span>
+      <h3>Video tools</h3>
+      <p>Compression and conversion</p>
+      <span class="soon">Coming next</span>
+    </div>
+    <div class="card">
+      <span class="ico">♫</span>
+      <h3>Audio tools</h3>
+      <p>Audio conversion and compression</p>
+      <span class="soon">Coming next</span>
+    </div>
+    <div class="card">
+      <span class="ico">▧</span>
+      <h3>Document tools</h3>
+      <p>Word, PDF and document conversion</p>
+      <span class="soon">Coming next</span>
+    </div>
+    <div class="card">
+      <span class="ico">⚙</span>
+      <h3>More utilities</h3>
+      <p>Batch tools and file information</p>
+      <span class="soon">Coming next</span>
+    </div>
   </div>
 
   <section class="workspace" id="workspace">
     <h2 id="toolTitle">Image Compressor</h2>
     <p class="sub" id="toolDesc">Reduce image file size by adjusting quality and output format.</p>
+
     <div class="tabs" id="tabs">
       <button class="tab active" data-tool="image-compress">Compress</button>
       <button class="tab" data-tool="image-convert">Convert</button>
       <button class="tab" data-tool="image-resize">Resize</button>
     </div>
+
     <label class="drop" id="drop">
       <strong>Choose files or drop them here</strong>
       <small id="fileHint">JPG, PNG or WebP images · Multiple files supported</small>
       <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp">
     </label>
+
     <div class="filelist" id="fileList">No files selected</div>
+
     <div id="imageControls">
       <div class="controls" id="compressControls">
-        <div class="field"><label for="quality">Image quality</label><select id="quality"><option value=".45">Smaller file (45%)</option><option value=".65" selected>Balanced (65%)</option><option value=".8">High quality (80%)</option><option value=".92">Best quality (92%)</option></select></div>
-        <div class="field"><label for="imgFormat">Output format</label><select id="imgFormat"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></div>
+        <div class="field">
+          <label for="quality">Image quality</label>
+          <select id="quality">
+            <option value=".45">Smaller file (45%)</option>
+            <option value=".65" selected>Balanced (65%)</option>
+            <option value=".8">High quality (80%)</option>
+            <option value=".92">Best quality (92%)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="imgFormat">Output format</label>
+          <select id="imgFormat">
+            <option value="image/jpeg">JPG</option>
+            <option value="image/webp">WebP</option>
+            <option value="image/png">PNG</option>
+          </select>
+        </div>
       </div>
+
       <div class="controls hidden" id="resizeControls">
-        <div class="field"><label for="width">Width (px)</label><input id="width" type="number" min="1" max="12000" placeholder="e.g. 1200"></div>
-        <div class="field"><label for="height">Height (px)</label><input id="height" type="number" min="1" max="12000" placeholder="e.g. 800"></div>
-        <label style="display:flex;align-items:center;gap:7px;font-size:13px"><input type="checkbox" id="keepRatio" checked> Keep aspect ratio</label>
+        <div class="field">
+          <label for="width">Width (px)</label>
+          <input id="width" type="number" min="1" max="12000" placeholder="e.g. 1200">
+        </div>
+        <div class="field">
+          <label for="height">Height (px)</label>
+          <input id="height" type="number" min="1" max="12000" placeholder="e.g. 800">
+        </div>
+        <label style="display:flex;align-items:center;gap:7px;font-size:13px">
+          <input type="checkbox" id="keepRatio" checked> Keep aspect ratio
+        </label>
       </div>
-      <div class="controls"><button class="btn" id="processImages" disabled>Process images</button><button class="btn secondary" id="clearImages" type="button">Clear</button></div>
+
+      <div class="controls">
+        <button class="btn" id="processImages" disabled>Process images</button>
+        <button class="btn secondary" id="clearImages" type="button">Clear</button>
+      </div>
     </div>
+
     <div id="pdfControls" class="hidden">
-      <div class="controls hidden" id="mergeControls"><div class="field"><label>PDF files</label><span style="font-size:13px;color:#64748b">Select at least 2 PDFs, in merge order</span></div></div>
-      <div class="controls hidden" id="splitControls"><div class="field"><label for="pages">Pages to extract</label><input id="pages" type="text" placeholder="e.g. 1,3-5"></div><span style="font-size:12px;color:#64748b">Page numbers start at 1. Example: 1,3-5</span></div>
-      <div class="controls"><button class="btn" id="processPdf" disabled>Process PDF</button><button class="btn secondary" id="clearPdf" type="button">Clear</button></div>
+      <div class="controls hidden" id="mergeControls">
+        <div class="field">
+          <label>PDF files</label>
+          <span style="font-size:13px;color:#64748b">Select at least 2 PDFs, in merge order</span>
+        </div>
+      </div>
+      <div class="controls hidden" id="splitControls">
+        <div class="field">
+          <label for="pages">Pages to extract</label>
+          <input id="pages" type="text" placeholder="e.g. 1,3-5">
+        </div>
+        <span style="font-size:12px;color:#64748b">Page numbers start at 1. Example: 1,3-5</span>
+      </div>
+      <div class="controls">
+        <button class="btn" id="processPdf" disabled>Process PDF</button>
+        <button class="btn secondary" id="clearPdf" type="button">Clear</button>
+      </div>
     </div>
+
     <div class="status" id="status" role="status"></div>
-    <div class="privacy">🔒 <strong>Privacy:</strong> Files are processed locally in your browser in this version. They are not uploaded to a FileMitra server. Avoid closing this tab until processing and downloading finish.</div>
+
+    <div class="privacy">
+      🔒 <strong>Privacy:</strong> Files are processed locally in your browser in this version. They are not uploaded to a FileMitra server. Avoid closing this tab until processing and downloading finish.
+    </div>
   </section>
 </main>
-<footer>© <span id="year"></span> FileMitra · Built for simple, private file tools</footer>
+
+<footer>
+  © <span id="year"></span> FileMitra · Built for simple, private file tools
+</footer>
+
 <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
 <script>
 const $=id=>document.getElementById(id);
-let currentTool='image-compress', imageFiles=[], pdfFiles=[];
+let currentTool='image-compress',imageFiles=[],pdfFiles=[];
+
 $('year').textContent=new Date().getFullYear();
+
 const toolInfo={
-'image-compress':['Image Compressor','Reduce image file size by adjusting quality and output format.'],
-'image-convert':['Image Converter','Convert images between JPG, PNG and WebP formats.'],
-'image-resize':['Image Resizer','Resize images to the dimensions you need.'],
-'pdf-merge':['Merge PDF','Combine two or more PDF files into one document.'],
-'pdf-split':['Extract PDF Pages','Select page numbers or ranges to create a new PDF.']
+  'image-compress':['Image Compressor','Reduce image file size by adjusting quality and output format.'],
+  'image-convert':['Image Converter','Convert images between JPG, PNG and WebP formats.'],
+  'image-resize':['Image Resizer','Resize images to the dimensions you need.'],
+  'pdf-merge':['Merge PDF','Combine two or more PDF files into one document.'],
+  'pdf-split':['Extract PDF Pages','Select page numbers or ranges to create a new PDF.']
 };
+
 function setTool(tool){
- currentTool=tool; document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x.dataset.tool===tool));
- document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tool===tool));
- $('toolTitle').textContent=toolInfo[tool][0];$('toolDesc').textContent=toolInfo[tool][1];
- const isPdf=tool.startsWith('pdf-');$('tabs').classList.toggle('hidden',isPdf);
- $('imageControls').classList.toggle('hidden',isPdf);$('pdfControls').classList.toggle('hidden',!isPdf);
- $('mergeControls').classList.toggle('hidden',tool!=='pdf-merge');$('splitControls').classList.toggle('hidden',tool!=='pdf-split');
- $('fileInput').accept=isPdf?'application/pdf':'image/jpeg,image/png,image/webp';
- $('fileInput').multiple=tool==='pdf-merge'||!isPdf;
- $('fileHint').textContent=isPdf?'PDF files only':'JPG, PNG or WebP images · Multiple files supported';
- $('drop').querySelector('strong').textContent=isPdf?'Choose PDF files or drop them here':'Choose images or drop them here';
- $('compressControls').classList.toggle('hidden',tool==='image-resize');
- $('resizeControls').classList.toggle('hidden',tool!=='image-resize');
- $('processImages').textContent=tool==='image-compress'?'Compress images':tool==='image-convert'?'Convert images':'Resize images';
- $('processPdf').textContent=tool==='pdf-merge'?'Merge PDFs':'Extract pages';
- clearAll();
+  currentTool=tool;
+  document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x.dataset.tool===tool));
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tool===tool));
+
+  $('toolTitle').textContent=toolInfo[tool][0];
+  $('toolDesc').textContent=toolInfo[tool][1];
+
+  const isPdf=tool.startsWith('pdf-');
+
+  $('tabs').classList.toggle('hidden',isPdf);
+  $('imageControls').classList.toggle('hidden',isPdf);
+  $('pdfControls').classList.toggle('hidden',!isPdf);
+
+  $('mergeControls').classList.toggle('hidden',tool!=='pdf-merge');
+  $('splitControls').classList.toggle('hidden',tool!=='pdf-split');
+
+  $('fileInput').accept=isPdf?'application/pdf':'image/jpeg,image/png,image/webp';
+  $('fileInput').multiple=tool==='pdf-merge'||!isPdf;
+
+  $('fileHint').textContent=isPdf?'PDF files only':'JPG, PNG or WebP images · Multiple files supported';
+  $('drop').querySelector('strong').textContent=isPdf?'Choose PDF files or drop them here':'Choose images or drop them here';
+
+  $('compressControls').classList.toggle('hidden',tool==='image-resize');
+  $('resizeControls').classList.toggle('hidden',tool!=='image-resize');
+
+  $('processImages').textContent=tool==='image-compress'?'Compress images':tool==='image-convert'?'Convert images':'Resize images';
+  $('processPdf').textContent=tool==='pdf-merge'?'Merge PDFs':'Extract pages';
+
+  clearAll();
 }
+
 document.querySelectorAll('[data-tool]').forEach(el=>el.addEventListener('click',()=>setTool(el.dataset.tool)));
-function showStatus(msg,type=''){const s=$('status');s.textContent=msg;s.className='status show '+type}
-function clearAll(){imageFiles=[];pdfFiles=[];$('fileInput').value='';$('fileList').textContent='No files selected';$('processImages').disabled=true;$('processPdf').disabled=true;$('status').className='status';}
-$('clearImages').onclick=clearAll;$('clearPdf').onclick=clearAll;
-$('drop').onclick=()=> $('fileInput').click();
-$('fileInput').addEventListener('change',e=>loadFiles(e.target.files));
-function loadFiles(files){
- if(currentTool.startsWith('pdf-')) pdfFiles=[...files].filter(f=>f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf'));
- else imageFiles=[...files].filter(f=>f.type.startsWith('image/'));
- const arr=currentTool.startsWith('pdf-')?pdfFiles:imageFiles;
- $('fileList').innerHTML=arr.length?arr.map(f=>`<div class="fileitem"><span>${escapeHtml(f.name)}</span><span>${formatBytes(f.size)}</span></div>`).join(''):'No supported files selected';
- $('processImages').disabled=!imageFiles.length;$('processPdf').disabled=!pdfFiles.length;
- if(files.length&&!arr.length)showStatus('No supported files found. Please choose a supported file.','bad');else $('status').className='status';
+
+function showStatus(msg,type=''){
+  const s=$('status');
+  s.textContent=msg;
+  s.className='status show '+type;
 }
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function formatBytes(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(2)+' MB'}
-$('drop').addEventListener('dragover',e=>{e.preventDefault();$('drop').classList.add('drag')});
-$('drop').addEventListener('dragleave',()=> $('drop').classList.remove('drag'));
-$('drop').addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('drag');loadFiles(e.dataTransfer.files)});
-function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
-function outName(name,ext){return name.replace(/\.[^.]+$/,'')+'.'+ext}
-function loadImage(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(url);res(img)};img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('Could not read '+file.name))};img.src=url})}
-function canvasBlob(canvas,type,q){return new Promise((res,rej)=>canvas.toBlob(b=>b?res(b):rej(new Error('This image format could not be created by your browser.')),type,q))}
-$('processImages').onclick=async()=>{
- const btn=$('processImages');btn.disabled=true;let done=0,totalBefore=imageFiles.reduce((s,f)=>s+f.size,0),totalAfter=0;
- try{
-  for(const file of imageFiles){
-   const img=await loadImage(file),canvas=document.createElement('canvas');let w=img.naturalWidth,h=img.naturalHeight;
-   if(currentTool==='image-resize'){
-    const tw=parseInt($('width').value,10),th=parseInt($('height').value,10),ratio=$('keepRatio').checked;
-    if(!tw&&!th)throw new Error('Enter a width or height for resizing.');
-    if(ratio){const scale=tw&&th?Math.min(tw/w,th/h):tw?tw/w:th/h;w=Math.max(1,Math.round(w*scale));h=Math.max(1,Math.round(h*scale))}
-    else{w=tw||w;h=th||h}
-    if(w>12000||h>12000)throw new Error('Maximum output dimension is 12,000 pixels.');
-   }
-   canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');
-   const type=currentTool==='image-compress'?$('imgFormat').value:currentTool==='image-convert'?'image/'+($('imgFormat').value.split('/')[1]):(file.type==='image/png'?'image/png':'image/jpeg');
-   if(type==='image/jpeg') {ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h)}
-   ctx.drawImage(img,0,0,w,h);
-   const q=currentTool==='image-compress'?parseFloat($('quality').value):.88;
-   const blob=await canvasBlob(canvas,type,q),ext=type.split('/')[1]==='jpeg'?'jpg':type.split('/')[1];
-   downloadBlob(blob,outName(file.name,ext));totalAfter+=blob.size;done++;
-  }
-  const pct=totalBefore?Math.max(0,Math.round((1-totalAfter/totalBefore)*100)):0;
-  showStatus(`Finished ${done} image(s). Original total: ${formatBytes(totalBefore)}. Output total: ${formatBytes(totalAfter)}. ${totalAfter<=totalBefore?'Approximate size reduction':'Output is larger than original'}: ${Math.abs(pct)}%. Downloads should appear in your browser downloads.`,'good');
- }catch(e){showStatus(e.message,'bad')}finally{btn.disabled=!imageFiles.length}
-};
-$('processPdf').onclick=async()=>{
- const btn=$('processPdf');btn.disabled=true;
- try{
-  if(!window.PDFLib)throw new Error('PDF engine did not load. Check your internet connection and reload this page.');
-  const {PDFDocument}=PDFLib;
-  if(currentTool==='pdf-merge'){
-   if(pdfFiles.length<2)throw new Error('Select at least two PDF files to merge.');
-   const merged=await PDFDocument.create();
-   for(const file of pdfFiles){const src=await PDFDocument.load(await file.arrayBuffer());const pages=await merged.copyPages(src,src.getPageIndices());pages.forEach(p=>merged.addPage(p))}
-   downloadBlob(new Blob([await merged.save()],{type:'application/pdf'}),'filemitra-merged.pdf');
-   showStatus(`Successfully merged ${pdfFiles.length} PDF files.`,'good');
+
+function clearAll(){
+  imageFiles=[];
+  pdfFiles=[];
+  $('fileInput').value='';
+  $('fileList').textContent='No files selected';
+  $('processImages').disabled=true;
+  $('processPdf').disabled=true;
+  $('status').className='status';
+}
+
+$('clearImages').onclick=clearAll;
+$('clearPdf').onclick=clearAll;
+$('drop').onclick=()=> $('fileInput').click();
+
+$('fileInput').addEventListener('change',e=>loadFiles(e.target.files));
+
+function loadFiles(files){
+  if(currentTool.startsWith('pdf-')){
+    pdfFiles=[...files].filter(f=>f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf'));
   }else{
-   if(pdfFiles.length!==1)throw new Error('Select exactly one PDF file.');
-   const ranges=$('pages').value.trim();if(!ranges)throw new Error('Enter pages, for example 1,3-5.');
-   const src=await PDFDocument.load(await pdfFiles[0].arrayBuffer()),count=src.getPageCount(),indexes=[];
-   for(const part of ranges.split(',')){const m=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);if(!m)throw new Error('Invalid page range. Use a format such as 1,3-5.');const a=Number(m[1]),b=Number(m[2]||m[1]);if(a<1||b<a||b>count)throw new Error(`Page range ${part} is outside this PDF (1–${count}).`);for(let p=a;p<=b;p++)if(!indexes.includes(p-1))indexes.push(p-1)}
-   const out=await PDFDocument.create(),pages=await out.copyPages(src,indexes);pages.forEach(p=>out.addPage(p));
-   downloadBlob(new Blob([await out.save()],{type:'application/pdf'}),outName(pdfFiles[0].name,'pages.pdf'));
-   showStatus(`Extracted ${indexes.length} page(s) from a ${count}-page PDF.`,'good');
+    imageFiles=[...files].filter(f=>f.type.startsWith('image/'));
   }
- }catch(e){showStatus(e.message||'PDF processing failed.','bad')}finally{btn.disabled=!pdfFiles.length}
+
+  const arr=currentTool.startsWith('pdf-')?pdfFiles:imageFiles;
+
+  $('fileList').innerHTML=arr.length
+    ?arr.map(f=>`<div class="fileitem"><span>${escapeHtml(f.name)}</span><span>${formatBytes(f.size)}</span></div>`).join('')
+    :'No supported files selected';
+
+  $('processImages').disabled=!imageFiles.length;
+  $('processPdf').disabled=!pdfFiles.length;
+
+  if(files.length&&!arr.length){
+    showStatus('No supported files found. Please choose a supported file.','bad');
+  }else{
+    $('status').className='status';
+  }
+}
+
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+function formatBytes(n){
+  if(n<1024)return n+' B';
+  if(n<1048576)return (n/1024).toFixed(1)+' KB';
+  return (n/1048576).toFixed(2)+' MB';
+}
+
+$('drop').addEventListener('dragover',e=>{
+  e.preventDefault();
+  $('drop').classList.add('drag');
+});
+
+$('drop').addEventListener('dragleave',()=>{
+  $('drop').classList.remove('drag');
+});
+
+$('drop').addEventListener('drop',e=>{
+  e.preventDefault();
+  $('drop').classList.remove('drag');
+  loadFiles(e.dataTransfer.files);
+});
+
+function downloadBlob(blob,name){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+
+function outName(name,ext){
+  return name.replace(/\.[^.]+$/,'')+'.'+ext;
+}
+
+function loadImage(file){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file);
+    const img=new Image();
+
+    img.onload=()=>{
+      URL.revokeObjectURL(url);
+      res(img);
+    };
+
+    img.onerror=()=>{
+      URL.revokeObjectURL(url);
+      rej(new Error('Could not read '+file.name));
+    };
+
+    img.src=url;
+  });
+}
+
+function canvasBlob(canvas,type,q){
+  return new Promise((res,rej)=>{
+    canvas.toBlob(
+      b=>b?res(b):rej(new Error('This image format could not be created by your browser.')),
+      type,
+      q
+    );
+  });
+}
+
+$('processImages').onclick=async()=>{
+  const btn=$('processImages');
+  btn.disabled=true;
+
+  let done=0;
+  let totalBefore=imageFiles.reduce((s,f)=>s+f.size,0);
+  let totalAfter=0;
+
+  try{
+    for(const file of imageFiles){
+      const img=await loadImage(file);
+      const canvas=document.createElement('canvas');
+
+      let w=img.naturalWidth;
+      let h=img.naturalHeight;
+
+      if(currentTool==='image-resize'){
+        const tw=parseInt($('width').value,10);
+        const th=parseInt($('height').value,10);
+        const ratio=$('keepRatio').checked;
+
+        if(!tw&&!th)throw new Error('Enter a width or height for resizing.');
+
+        if(ratio){
+          const scale=tw&&th?Math.min(tw/w,th/h):tw?tw/w:th/h;
+          w=Math.max(1,Math.round(w*scale));
+          h=Math.max(1,Math.round(h*scale));
+        }else{
+          w=tw||w;
+          h=th||h;
+        }
+
+        if(w>12000||h>12000){
+          throw new Error('Maximum output dimension is 12,000 pixels.');
+        }
+      }
+
+      canvas.width=w;
+      canvas.height=h;
+
+      const ctx=canvas.getContext('2d');
+
+      const type=currentTool==='image-compress'
+        ?$('imgFormat').value
+        :currentTool==='image-convert'
+          ?'image/'+$('imgFormat').value.split('/')[1]
+          :(file.type==='image/png'?'image/png':'image/jpeg');
+
+      if(type==='image/jpeg'){
+        ctx.fillStyle='#ffffff';
+        ctx.fillRect(0,0,w,h);
+      }
+
+      ctx.drawImage(img,0,0,w,h);
+
+      const q=currentTool==='image-compress'
+        ?parseFloat($('quality').value)
+        :.88;
+
+      const blob=await canvasBlob(canvas,type,q);
+      const ext=type.split('/')[1]==='jpeg'?'jpg':type.split('/')[1];
+
+      downloadBlob(blob,outName(file.name,ext));
+
+      totalAfter+=blob.size;
+      done++;
+    }
+
+    const pct=totalBefore
+      ?Math.max(0,Math.round((1-totalAfter/totalBefore)*100))
+      :0;
+
+    showStatus(
+      `Finished ${done} image(s). Original total: ${formatBytes(totalBefore)}. Output total: ${formatBytes(totalAfter)}. ${totalAfter<=totalBefore?'Approximate size reduction':'Output is larger than original'}: ${Math.abs(pct)}%. Downloads should appear in your browser downloads.`,
+      'good'
+    );
+
+  }catch(e){
+    showStatus(e.message,'bad');
+  }finally{
+    btn.disabled=!imageFiles.length;
+  }
 };
-$('fileInput').addEventListener('click',e=>{e.target.value=''});
+
+$('processPdf').onclick=async()=>{
+  const btn=$('processPdf');
+  btn.disabled=true;
+
+  try{
+    if(!window.PDFLib){
+      throw new Error('PDF engine did not load. Check your internet connection and reload this page.');
+    }
+
+    const {PDFDocument}=PDFLib;
+
+    if(currentTool==='pdf-merge'){
+      if(pdfFiles.length<2){
+        throw new Error('Select at least two PDF files to merge.');
+      }
+
+      const merged=await PDFDocument.create();
+
+      for(const file of pdfFiles){
+        const src=await PDFDocument.load(await file.arrayBuffer());
+        const pages=await merged.copyPages(src,src.getPageIndices());
+        pages.forEach(p=>merged.addPage(p));
+      }
+
+      downloadBlob(
+        new Blob([await merged.save()],{type:'application/pdf'}),
+        'filemitra-merged.pdf'
+      );
+
+      showStatus(`Successfully merged ${pdfFiles.length} PDF files.`,'good');
+
+    }else{
+      if(pdfFiles.length!==1){
+        throw new Error('Select exactly one PDF file.');
+      }
+
+      const ranges=$('pages').value.trim();
+
+      if(!ranges){
+        throw new Error('Enter pages, for example 1,3-5.');
+      }
+
+      const src=await PDFDocument.load(await pdfFiles[0].arrayBuffer());
+      const count=src.getPageCount();
+      const indexes=[];
+
+      for(const part of ranges.split(',')){
+        const m=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+
+        if(!m){
+          throw new Error('Invalid page range. Use a format such as 1,3-5.');
+        }
+
+        const a=Number(m[1]);
+        const b=Number(m[2]||m[1]);
+
+        if(a<1||b<a||b>count){
+          throw new Error(`Page range ${part} is outside this PDF (1–${count}).`);
+        }
+
+        for(let p=a;p<=b;p++){
+          if(!indexes.includes(p-1))indexes.push(p-1);
+        }
+      }
+
+      const out=await PDFDocument.create();
+      const pages=await out.copyPages(src,indexes);
+      pages.forEach(p=>out.addPage(p));
+
+      downloadBlob(
+        new Blob([await out.save()],{type:'application/pdf'}),
+        outName(pdfFiles[0].name,'pages.pdf')
+      );
+
+      showStatus(`Extracted ${indexes.length} page(s) from a ${count}-page PDF.`,'good');
+    }
+
+  }catch(e){
+    showStatus(e.message||'PDF processing failed.','bad');
+  }finally{
+    btn.disabled=!pdfFiles.length;
+  }
+};
+
+$('fileInput').addEventListener('click',e=>{
+  e.target.value='';
+});
+
 setTool('image-compress');
 </script>
-</body></html>
+</body>
+</html>
