@@ -445,6 +445,17 @@ footer{
         </div>
       </div>
       <div class="controls hidden" id="splitControls">
+<div class="controls hidden" id="rotateControls">
+  <div class="field">
+    <label for="rotation">Rotation angle</label>
+    <select id="rotation">
+      <option value="90">90° clockwise</option>
+      <option value="180">180°</option>
+      <option value="270">270° clockwise</option>
+    </select>
+  </div>
+</div>
+
         <div class="field">
           <label for="pages">Pages to extract</label>
           <input id="pages" type="text" placeholder="e.g. 1,3-5">
@@ -472,8 +483,12 @@ footer{
 <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 
 <script>
+
 const $=id=>document.getElementById(id);
-let currentTool='image-compress',imageFiles=[],pdfFiles=[];
+
+let currentTool='image-compress';
+let imageFiles=[];
+let pdfFiles=[];
 
 $('year').textContent=new Date().getFullYear();
 
@@ -482,13 +497,20 @@ const toolInfo={
   'image-convert':['Image Converter','Convert images between JPG, PNG and WebP formats.'],
   'image-resize':['Image Resizer','Resize images to the dimensions you need.'],
   'pdf-merge':['Merge PDF','Combine two or more PDF files into one document.'],
-  'pdf-split':['Extract PDF Pages','Select page numbers or ranges to create a new PDF.']
+  'pdf-split':['Extract PDF Pages','Select page numbers or ranges to create a new PDF.'],
+  'pdf-rotate':['Rotate PDF','Rotate PDF pages by 90°, 180° or 270°.']
 };
 
 function setTool(tool){
   currentTool=tool;
-  document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x.dataset.tool===tool));
-  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tool===tool));
+
+  document.querySelectorAll('.tool').forEach(x=>
+    x.classList.toggle('active',x.dataset.tool===tool)
+  );
+
+  document.querySelectorAll('.tab').forEach(x=>
+    x.classList.toggle('active',x.dataset.tool===tool)
+  );
 
   $('toolTitle').textContent=toolInfo[tool][0];
   $('toolDesc').textContent=toolInfo[tool][1];
@@ -501,23 +523,41 @@ function setTool(tool){
 
   $('mergeControls').classList.toggle('hidden',tool!=='pdf-merge');
   $('splitControls').classList.toggle('hidden',tool!=='pdf-split');
+  $('rotateControls').classList.toggle('hidden',tool!=='pdf-rotate');
 
-  $('fileInput').accept=isPdf?'application/pdf':'image/jpeg,image/png,image/webp';
+  $('fileInput').accept=isPdf
+    ?'application/pdf'
+    :'image/jpeg,image/png,image/webp';
+
   $('fileInput').multiple=tool==='pdf-merge'||!isPdf;
 
-  $('fileHint').textContent=isPdf?'PDF files only':'JPG, PNG or WebP images · Multiple files supported';
-  $('drop').querySelector('strong').textContent=isPdf?'Choose PDF files or drop them here':'Choose images or drop them here';
+  $('fileHint').textContent=isPdf
+    ?'PDF files only'
+    :'JPG, PNG or WebP images · Multiple files supported';
+
+  $('drop').querySelector('strong').textContent=isPdf
+    ?'Choose PDF files or drop them here'
+    :'Choose images or drop them here';
 
   $('compressControls').classList.toggle('hidden',tool==='image-resize');
   $('resizeControls').classList.toggle('hidden',tool!=='image-resize');
 
-  $('processImages').textContent=tool==='image-compress'?'Compress images':tool==='image-convert'?'Convert images':'Resize images';
-  $('processPdf').textContent=tool==='pdf-merge'?'Merge PDFs':'Extract pages';
+  $('processImages').textContent=
+    tool==='image-compress'?'Compress images':
+    tool==='image-convert'?'Convert images':
+    'Resize images';
+
+  $('processPdf').textContent=
+    tool==='pdf-merge'?'Merge PDFs':
+    tool==='pdf-rotate'?'Rotate PDF':
+    'Extract pages';
 
   clearAll();
 }
 
-document.querySelectorAll('[data-tool]').forEach(el=>el.addEventListener('click',()=>setTool(el.dataset.tool)));
+document.querySelectorAll('[data-tool]').forEach(el=>{
+  el.addEventListener('click',()=>setTool(el.dataset.tool));
+});
 
 function showStatus(msg,type=''){
   const s=$('status');
@@ -528,39 +568,60 @@ function showStatus(msg,type=''){
 function clearAll(){
   imageFiles=[];
   pdfFiles=[];
+
   $('fileInput').value='';
   $('fileList').textContent='No files selected';
+
   $('processImages').disabled=true;
   $('processPdf').disabled=true;
+
   $('status').className='status';
 }
 
 $('clearImages').onclick=clearAll;
 $('clearPdf').onclick=clearAll;
+
 $('drop').onclick=()=> $('fileInput').click();
 
-$('fileInput').addEventListener('change',e=>loadFiles(e.target.files));
+$('fileInput').addEventListener('change',e=>{
+  loadFiles(e.target.files);
+});
 
 function loadFiles(files){
+
   if(currentTool.startsWith('pdf-')){
-    pdfFiles=[...files].filter(f=>f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf'));
+    pdfFiles=[...files].filter(f=>
+      f.type==='application/pdf' ||
+      f.name.toLowerCase().endsWith('.pdf')
+    );
+
+    if(currentTool==='pdf-rotate' && pdfFiles.length>1){
+      pdfFiles=pdfFiles.slice(0,1);
+      showStatus('Rotate PDF supports one PDF at a time. The first selected file will be used.','');
+    }
+
   }else{
     imageFiles=[...files].filter(f=>f.type.startsWith('image/'));
   }
 
-  const arr=currentTool.startsWith('pdf-')?pdfFiles:imageFiles;
+  const arr=currentTool.startsWith('pdf-')
+    ?pdfFiles
+    :imageFiles;
 
   $('fileList').innerHTML=arr.length
-    ?arr.map(f=>`<div class="fileitem"><span>${escapeHtml(f.name)}</span><span>${formatBytes(f.size)}</span></div>`).join('')
+    ?arr.map(f=>
+      `<div class="fileitem">
+        <span>${escapeHtml(f.name)}</span>
+        <span>${formatBytes(f.size)}</span>
+      </div>`
+    ).join('')
     :'No supported files selected';
 
   $('processImages').disabled=!imageFiles.length;
   $('processPdf').disabled=!pdfFiles.length;
 
-  if(files.length&&!arr.length){
+  if(files.length && !arr.length){
     showStatus('No supported files found. Please choose a supported file.','bad');
-  }else{
-    $('status').className='status';
   }
 }
 
@@ -598,11 +659,14 @@ $('drop').addEventListener('drop',e=>{
 function downloadBlob(blob,name){
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
+
   a.href=url;
   a.download=name;
+
   document.body.appendChild(a);
   a.click();
   a.remove();
+
   setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 
@@ -632,13 +696,16 @@ function loadImage(file){
 function canvasBlob(canvas,type,q){
   return new Promise((res,rej)=>{
     canvas.toBlob(
-      b=>b?res(b):rej(new Error('This image format could not be created by your browser.')),
+      b=>b
+        ?res(b)
+        :rej(new Error('This image format could not be created by your browser.')),
       type,
       q
     );
   });
 }
 
+// IMAGE PROCESSING
 $('processImages').onclick=async()=>{
   const btn=$('processImages');
   btn.disabled=true;
@@ -660,12 +727,22 @@ $('processImages').onclick=async()=>{
         const th=parseInt($('height').value,10);
         const ratio=$('keepRatio').checked;
 
-        if(!tw&&!th)throw new Error('Enter a width or height for resizing.');
+        if(!tw&&!th){
+          throw new Error('Enter a width or height for resizing.');
+        }
+
+        if((tw&&tw<1)||(th&&th<1)){
+          throw new Error('Width and height must be positive numbers.');
+        }
 
         if(ratio){
-          const scale=tw&&th?Math.min(tw/w,th/h):tw?tw/w:th/h;
+          const scale=tw&&th
+            ?Math.min(tw/w,th/h)
+            :tw?tw/w:th/h;
+
           w=Math.max(1,Math.round(w*scale));
           h=Math.max(1,Math.round(h*scale));
+
         }else{
           w=tw||w;
           h=th||h;
@@ -699,7 +776,10 @@ $('processImages').onclick=async()=>{
         :.88;
 
       const blob=await canvasBlob(canvas,type,q);
-      const ext=type.split('/')[1]==='jpeg'?'jpg':type.split('/')[1];
+
+      const ext=type.split('/')[1]==='jpeg'
+        ?'jpg'
+        :type.split('/')[1];
 
       downloadBlob(blob,outName(file.name,ext));
 
@@ -718,11 +798,13 @@ $('processImages').onclick=async()=>{
 
   }catch(e){
     showStatus(e.message,'bad');
+
   }finally{
     btn.disabled=!imageFiles.length;
   }
 };
 
+// PDF PROCESSING
 $('processPdf').onclick=async()=>{
   const btn=$('processPdf');
   btn.disabled=true;
@@ -734,7 +816,9 @@ $('processPdf').onclick=async()=>{
 
     const {PDFDocument}=PDFLib;
 
+    // MERGE PDF
     if(currentTool==='pdf-merge'){
+
       if(pdfFiles.length<2){
         throw new Error('Select at least two PDF files to merge.');
       }
@@ -742,19 +826,73 @@ $('processPdf').onclick=async()=>{
       const merged=await PDFDocument.create();
 
       for(const file of pdfFiles){
-        const src=await PDFDocument.load(await file.arrayBuffer());
-        const pages=await merged.copyPages(src,src.getPageIndices());
+        const src=await PDFDocument.load(
+          await file.arrayBuffer()
+        );
+
+        const pages=await merged.copyPages(
+          src,
+          src.getPageIndices()
+        );
+
         pages.forEach(p=>merged.addPage(p));
       }
 
+      const output=await merged.save();
+
       downloadBlob(
-        new Blob([await merged.save()],{type:'application/pdf'}),
+        new Blob([output],{type:'application/pdf'}),
         'filemitra-merged.pdf'
       );
 
-      showStatus(`Successfully merged ${pdfFiles.length} PDF files.`,'good');
+      showStatus(
+        `Successfully merged ${pdfFiles.length} PDF files.`,
+        'good'
+      );
 
-    }else{
+    }
+
+    // ROTATE PDF
+    else if(currentTool==='pdf-rotate'){
+
+      if(pdfFiles.length!==1){
+        throw new Error('Select exactly one PDF file.');
+      }
+
+      const pdf=await PDFDocument.load(
+        await pdfFiles[0].arrayBuffer()
+      );
+
+      const angle=Number($('rotation').value);
+
+      if(![90,180,270].includes(angle)){
+        throw new Error('Please select a valid rotation angle.');
+      }
+
+      pdf.getPages().forEach(page=>{
+        const current=page.getRotation().angle;
+        const newAngle=((current+angle)%360+360)%360;
+
+        page.setRotation(PDFLib.degrees(newAngle));
+      });
+
+      const output=await pdf.save();
+
+      downloadBlob(
+        new Blob([output],{type:'application/pdf'}),
+        outName(pdfFiles[0].name,'rotated.pdf')
+      );
+
+      showStatus(
+        `Successfully rotated all ${pdf.getPageCount()} PDF pages by ${angle}°. Your rotated PDF has been downloaded.`,
+        'good'
+      );
+
+    }
+
+    // EXTRACT PDF PAGES
+    else if(currentTool==='pdf-split'){
+
       if(pdfFiles.length!==1){
         throw new Error('Select exactly one PDF file.');
       }
@@ -765,7 +903,10 @@ $('processPdf').onclick=async()=>{
         throw new Error('Enter pages, for example 1,3-5.');
       }
 
-      const src=await PDFDocument.load(await pdfFiles[0].arrayBuffer());
+      const src=await PDFDocument.load(
+        await pdfFiles[0].arrayBuffer()
+      );
+
       const count=src.getPageCount();
       const indexes=[];
 
@@ -784,24 +925,33 @@ $('processPdf').onclick=async()=>{
         }
 
         for(let p=a;p<=b;p++){
-          if(!indexes.includes(p-1))indexes.push(p-1);
+          if(!indexes.includes(p-1)){
+            indexes.push(p-1);
+          }
         }
       }
 
       const out=await PDFDocument.create();
+
       const pages=await out.copyPages(src,indexes);
       pages.forEach(p=>out.addPage(p));
 
+      const output=await out.save();
+
       downloadBlob(
-        new Blob([await out.save()],{type:'application/pdf'}),
+        new Blob([output],{type:'application/pdf'}),
         outName(pdfFiles[0].name,'pages.pdf')
       );
 
-      showStatus(`Extracted ${indexes.length} page(s) from a ${count}-page PDF.`,'good');
+      showStatus(
+        `Extracted ${indexes.length} page(s) from a ${count}-page PDF.`,
+        'good'
+      );
     }
 
   }catch(e){
     showStatus(e.message||'PDF processing failed.','bad');
+
   }finally{
     btn.disabled=!pdfFiles.length;
   }
