@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -17,7 +16,6 @@
   --line:#e2e8f0;
   --bg:#f8fafc;
   --white:#fff;
-  --green:#15803d;
 }
 *{box-sizing:border-box}
 body{
@@ -26,297 +24,99 @@ body{
   color:var(--ink);
   font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
 }
-header{
-  background:var(--navy);
-  color:white;
-  padding:16px 20px;
-}
+header{background:var(--navy);color:#fff;padding:16px 20px}
 .wrap{max-width:1080px;margin:auto}
-.nav{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-}
-.brand{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-weight:800;
-  font-size:22px;
-  letter-spacing:-.5px;
-}
-.logo{
-  width:38px;
-  height:38px;
-  border-radius:12px;
-  background:#3b82f6;
-  display:grid;
-  place-items:center;
-  font-size:21px;
-}
-.tag{
-  font-size:12px;
-  color:#dbeafe;
-  border:1px solid #52658f;
-  border-radius:99px;
-  padding:4px 9px;
-}
-.hero{
-  padding:42px 20px 30px;
-  background:linear-gradient(135deg,#172554,#1e40af);
-  color:white;
-}
-.hero h1{
-  font-size:clamp(30px,5vw,48px);
-  line-height:1.1;
-  margin:0 0 12px;
-  letter-spacing:-1.4px;
-}
-.hero p{
-  max-width:650px;
-  color:#dbeafe;
-  margin:0;
-  font-size:17px;
-}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.5px}
+.logo{width:38px;height:38px;border-radius:12px;background:#3b82f6;display:grid;place-items:center;font-size:21px}
+.tag{font-size:12px;color:#dbeafe;border:1px solid #52658f;border-radius:99px;padding:4px 9px}
+.hero{padding:42px 20px 30px;background:linear-gradient(135deg,#172554,#1e40af);color:#fff}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 12px;letter-spacing:-1.4px}
+.hero p{max-width:650px;color:#dbeafe;margin:0;font-size:17px}
 main{padding:26px 20px 60px}
 .section-title{font-size:21px;margin:0 0 14px}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;
-}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .card{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:17px;
-  text-align:left;
-  box-shadow:0 2px 8px #0f172a08;
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;
+  text-align:left;box-shadow:0 2px 8px #0f172a08;font:inherit;color:inherit;
 }
-.tool{cursor:pointer;transition:.15s}
-.tool:hover{
-  border-color:#93c5fd;
-  transform:translateY(-2px);
-}
-.tool.active{
-  border:2px solid var(--blue);
-  padding:16px;
-  background:#eff6ff;
-}
+button.card{cursor:pointer;transition:.15s}
+button.card:hover{border-color:#93c5fd;transform:translateY(-2px)}
+button.card.active{border:2px solid var(--blue);padding:16px;background:#eff6ff}
 .ico{
-  width:42px;
-  height:42px;
-  border-radius:12px;
-  background:#eff6ff;
-  color:#1d4ed8;
-  display:grid;
-  place-items:center;
-  font-size:22px;
-  margin-bottom:10px;
+  width:42px;height:42px;border-radius:12px;background:#eff6ff;color:#1d4ed8;
+  display:grid;place-items:center;font-size:22px;margin-bottom:10px;
 }
 .card h3{margin:0 0 4px;font-size:16px}
 .card p{margin:0;color:var(--muted);font-size:13px}
-.soon{
-  display:inline-block;
-  margin-top:10px;
-  font-size:11px;
-  color:#64748b;
-  background:#f1f5f9;
-  padding:3px 8px;
-  border-radius:99px;
-}
+.soon{display:inline-block;margin-top:10px;font-size:11px;color:#64748b;background:#f1f5f9;padding:3px 8px;border-radius:99px}
+
 .workspace{
-  margin-top:24px;
-  background:white;
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:22px;
-  box-shadow:0 8px 28px #0f172a0a;
+  margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:22px;box-shadow:0 8px 28px #0f172a0a;
 }
 .workspace h2{margin:0 0 4px;font-size:22px}
 .sub{color:var(--muted);margin:0 0 18px}
-.tabs{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin:12px 0 18px;
-}
-.tab{
-  border:1px solid var(--line);
-  background:white;
-  border-radius:9px;
-  padding:8px 12px;
-  cursor:pointer;
-}
-.tab.active{
-  background:#dbeafe;
-  border-color:#93c5fd;
-  color:#1d4ed8;
-  font-weight:650;
-}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;cursor:pointer;font:inherit}
+.tab.active{background:#dbeafe;border-color:#93c5fd;color:#1d4ed8;font-weight:650}
+
 .drop{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  width:100%;
-  min-width:0;
-  min-height:140px;
-  padding:24px 16px;
-  border:2px dashed #94a3b8;
-  background:#f8fafc;
-  border-radius:14px;
-  text-align:center;
-  cursor:pointer;
-  overflow-wrap:anywhere;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-width:0;min-height:140px;padding:24px 16px;
+  border:2px dashed #94a3b8;background:#f8fafc;border-radius:14px;
+  text-align:center;cursor:pointer;overflow-wrap:anywhere;
 }
-.drop.drag{
-  background:#eff6ff;
-  border-color:#2563eb;
-}
-.drop strong{
-  display:block;
-  max-width:100%;
-  font-size:16px;
-  line-height:1.4;
-  margin:0;
-  overflow-wrap:anywhere;
-}
-.drop small{
-  display:block;
-  max-width:100%;
-  color:var(--muted);
-  line-height:1.5;
-  overflow-wrap:anywhere;
-}
+.drop:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.drop.drag{background:#eff6ff;border-color:var(--blue)}
+.drop strong{display:block;max-width:100%;font-size:16px;line-height:1.4;margin:0;overflow-wrap:anywhere}
+.drop small{display:block;max-width:100%;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
 input[type=file]{display:none}
-.controls{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  align-items:end;
-  margin-top:16px;
-}
-.field{
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-  min-width:140px;
-}
-.field label{
-  font-size:13px;
-  color:#475569;
-  font-weight:600;
-}
+
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:16px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:140px}
+.field label{font-size:13px;color:#475569;font-weight:600}
 select,input[type=number],input[type=text]{
-  border:1px solid #cbd5e1;
-  border-radius:9px;
-  padding:10px;
-  background:white;
-  color:var(--ink);
-  font:inherit;
-  max-width:100%;
+  border:1px solid #cbd5e1;border-radius:9px;padding:10px;background:#fff;
+  color:var(--ink);font:inherit;max-width:100%;
 }
+.check{display:flex;align-items:center;gap:7px;font-size:13px}
 .btn{
-  border:0;
-  border-radius:10px;
-  padding:11px 16px;
-  background:var(--blue);
-  color:white;
-  font-weight:700;
-  cursor:pointer;
+  border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:#fff;
+  font-weight:700;cursor:pointer;font:inherit;
 }
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.secondary{background:#e2e8f0;color:#1e293b}
+.hidden{display:none!important}
+.hint{font-size:12px;color:var(--muted)}
+
 .status{
-  margin-top:14px;
-  padding:11px 13px;
-  border-radius:10px;
-  background:#f1f5f9;
-  color:#334155;
-  display:none;
-  white-space:pre-wrap;
+  margin-top:14px;padding:11px 13px;border-radius:10px;background:#f1f5f9;color:#334155;
+  display:none;white-space:pre-wrap;
 }
 .status.show{display:block}
 .status.good{background:#f0fdf4;color:#166534}
 .status.bad{background:#fef2f2;color:#991b1b}
-.filelist{
-  margin-top:12px;
-  color:#475569;
-  font-size:13px;
-  min-width:0;
-  overflow:hidden;
-}
-.fileitem{
-  padding:8px 0;
-  border-bottom:1px solid #f1f5f9;
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:8px;
-  min-width:0;
-}
-.fileitem span:first-child{
-  min-width:0;
-  overflow-wrap:anywhere;
-  word-break:break-word;
-}
-.fileitem span:last-child{
-  flex:0 0 auto;
-  white-space:nowrap;
-}
 
-/* PDF page preview */
-.pdf-preview{
-  margin-top:18px;
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(125px,1fr));
-  gap:12px;
+.filelist{margin-top:12px;color:#475569;font-size:13px;min-width:0;overflow:hidden}
+.fileitem{
+  padding:8px 0;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;
+  align-items:flex-start;gap:8px;min-width:0;
 }
-.pdf-page{
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:9px;
-  background:#f8fafc;
-  min-width:0;
-}
-.pdf-page canvas{
-  width:100%;
-  height:auto;
-  display:block;
-  background:white;
-  border:1px solid #e2e8f0;
-}
-.pdf-page label{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  font-size:13px;
-  margin-top:8px;
-  font-weight:600;
-}
-.pdf-page input{
-  width:16px;
-  height:16px;
-}
+.fileitem span:first-child{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.fileitem span:last-child{flex:0 0 auto;white-space:nowrap}
+
+.pdf-preview{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px}
+.pdf-page{border:1px solid var(--line);border-radius:12px;padding:9px;background:#f8fafc;min-width:0}
+.pdf-page canvas{width:100%;height:auto;display:block;background:#fff;border:1px solid #e2e8f0}
+.pdf-page label{display:flex;align-items:center;gap:6px;font-size:13px;margin-top:8px;font-weight:600}
+.pdf-page input{width:16px;height:16px}
+
 .privacy{
-  margin-top:20px;
-  background:#ecfdf5;
-  border:1px solid #bbf7d0;
-  border-radius:12px;
-  padding:13px;
-  color:#166534;
-  font-size:13px;
+  margin-top:20px;background:#ecfdf5;border:1px solid #bbf7d0;border-radius:12px;
+  padding:13px;color:#166534;font-size:13px;
 }
-footer{
-  padding:24px 20px;
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
-}
-.hidden{display:none!important}
+footer{padding:24px 20px;text-align:center;color:var(--muted);font-size:13px}
 
 @media(max-width:760px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -353,32 +153,32 @@ footer{
   <h2 class="section-title">Choose a tool</h2>
 
   <div class="grid" id="toolGrid">
-    <button class="card tool active" data-tool="image-compress">
+    <button class="card tool active" type="button" data-tool="image-compress">
       <span class="ico">▧</span>
       <h3>Image Compressor</h3>
       <p>Reduce JPG, PNG and WebP file size</p>
     </button>
-    <button class="card tool" data-tool="image-convert">
+    <button class="card tool" type="button" data-tool="image-convert">
       <span class="ico">⇄</span>
       <h3>Image Converter</h3>
       <p>Convert JPG, PNG and WebP formats</p>
     </button>
-    <button class="card tool" data-tool="image-resize">
+    <button class="card tool" type="button" data-tool="image-resize">
       <span class="ico">↗</span>
       <h3>Image Resizer</h3>
       <p>Change image width and height</p>
     </button>
-    <button class="card tool" data-tool="pdf-merge">
+    <button class="card tool" type="button" data-tool="pdf-merge">
       <span class="ico">▤</span>
       <h3>Merge PDF</h3>
       <p>Combine multiple PDF files</p>
     </button>
-    <button class="card tool" data-tool="pdf-split">
+    <button class="card tool" type="button" data-tool="pdf-split">
       <span class="ico">▥</span>
       <h3>Extract PDF Pages</h3>
       <p>Save selected pages as a new PDF</p>
     </button>
-    <button class="card tool" data-tool="pdf-rotate">
+    <button class="card tool" type="button" data-tool="pdf-rotate">
       <span class="ico">↻</span>
       <h3>Rotate PDF</h3>
       <p>Preview and rotate selected PDF pages</p>
@@ -409,38 +209,50 @@ footer{
     </div>
   </div>
 
-  <section class="workspace" id="workspace">
+  <section class="workspace" id="workspace" aria-labelledby="toolTitle">
     <h2 id="toolTitle">Image Compressor</h2>
     <p class="sub" id="toolDesc">Reduce image file size by adjusting quality and output format.</p>
 
     <div class="tabs" id="tabs">
-      <button class="tab active" data-tool="image-compress">Compress</button>
-      <button class="tab" data-tool="image-convert">Convert</button>
-      <button class="tab" data-tool="image-resize">Resize</button>
+      <button class="tab active" type="button" data-tool="image-compress">Compress</button>
+      <button class="tab" type="button" data-tool="image-convert">Convert</button>
+      <button class="tab" type="button" data-tool="image-resize">Resize</button>
     </div>
 
-    <label class="drop" id="drop">
-      <strong>Choose files or drop them here</strong>
+    <div class="drop" id="drop" role="button" tabindex="0" aria-describedby="fileHint">
+      <strong id="dropTitle">Choose files or drop them here</strong>
       <small id="fileHint">JPG, PNG or WebP images · Multiple files supported</small>
-      <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp">
-    </label>
+    </div>
+    <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
 
-    <div class="filelist" id="fileList">No files selected</div>
+    <div class="filelist" id="fileList" aria-live="polite">No files selected</div>
 
+    <!-- IMAGE CONTROLS -->
     <div id="imageControls">
       <div class="controls" id="compressControls">
         <div class="field">
           <label for="quality">Image quality</label>
           <select id="quality">
-            <option value=".45">Smaller file (45%)</option>
-            <option value=".65" selected>Balanced (65%)</option>
-            <option value=".8">High quality (80%)</option>
-            <option value=".92">Best quality (92%)</option>
+            <option value="0.45">Smaller file (45%)</option>
+            <option value="0.65" selected>Balanced (65%)</option>
+            <option value="0.8">High quality (80%)</option>
+            <option value="0.92">Best quality (92%)</option>
           </select>
         </div>
         <div class="field">
           <label for="imgFormat">Output format</label>
           <select id="imgFormat">
+            <option value="image/jpeg">JPG</option>
+            <option value="image/webp">WebP</option>
+            <option value="image/png">PNG</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="controls hidden" id="convertControls">
+        <div class="field">
+          <label for="convertFormat">Convert to</label>
+          <select id="convertFormat">
             <option value="image/jpeg">JPG</option>
             <option value="image/webp">WebP</option>
             <option value="image/png">PNG</option>
@@ -457,24 +269,22 @@ footer{
           <label for="height">Height (px)</label>
           <input id="height" type="number" min="1" max="12000" placeholder="e.g. 800">
         </div>
-        <label style="display:flex;align-items:center;gap:7px;font-size:13px">
+        <label class="check" for="keepRatio">
           <input type="checkbox" id="keepRatio" checked> Keep aspect ratio
         </label>
       </div>
 
       <div class="controls">
-        <button class="btn" id="processImages" disabled>Process images</button>
+        <button class="btn" id="processImages" type="button" disabled>Process images</button>
         <button class="btn secondary" id="clearImages" type="button">Clear</button>
       </div>
     </div>
 
+    <!-- PDF CONTROLS -->
     <div id="pdfControls" class="hidden">
 
       <div class="controls hidden" id="mergeControls">
-        <div class="field">
-          <label>PDF files</label>
-          <span style="font-size:13px;color:#64748b">Select at least 2 PDFs, in merge order</span>
-        </div>
+        <p class="hint" style="margin:0">Select at least 2 PDFs. They are merged in the order shown above.</p>
       </div>
 
       <div class="controls hidden" id="splitControls">
@@ -482,9 +292,7 @@ footer{
           <label for="pages">Pages to extract</label>
           <input id="pages" type="text" placeholder="e.g. 1,3-5">
         </div>
-        <span style="font-size:12px;color:#64748b">
-          Page numbers start at 1. Example: 1,3-5
-        </span>
+        <span class="hint">Page numbers start at 1. Example: 1,3-5</span>
       </div>
 
       <div class="controls hidden" id="rotateControls">
@@ -496,36 +304,30 @@ footer{
             <option value="270">270° clockwise</option>
           </select>
         </div>
-
         <div class="field">
           <label for="rotatePages">Pages to rotate</label>
           <input id="rotatePages" type="text" value="all" placeholder="all or 1,3-5">
         </div>
-
-        <span style="font-size:12px;color:#64748b">
-          Enter all, individual pages, or ranges.
-        </span>
+        <span class="hint">Enter all, individual pages, or ranges.</span>
       </div>
 
       <div class="controls">
-        <button class="btn" id="processPdf" disabled>Process PDF</button>
-        <button class="btn hidden" id="downloadRotatedPdf" type="button">Download Rotated PDF</button>
+        <button class="btn" id="processPdf" type="button" disabled>Extract pages</button>
+        <button class="btn hidden" id="downloadRotatedPdf" type="button">Download rotated PDF</button>
         <button class="btn secondary" id="clearPdf" type="button">Clear</button>
       </div>
     </div>
 
     <div id="pdfPreviewSection" class="hidden">
-      <h3 style="margin:20px 0 5px">PDF Page Preview</h3>
-      <p style="font-size:13px;color:#64748b;margin:0">
-        Select the pages you want to rotate. You can also enter page numbers above.
-      </p>
+      <h3 style="margin:20px 0 5px">PDF page preview</h3>
+      <p class="hint" style="margin:0">Tick pages to select them. Your selection fills the "Pages to rotate" box.</p>
       <div id="pdfPreview" class="pdf-preview"></div>
     </div>
 
     <div class="status" id="status" role="status"></div>
 
     <div class="privacy">
-      🔒 <strong>Privacy:</strong> Files are processed locally in your browser in this version. They are not uploaded to a FileMitra server. Avoid closing this tab until processing and downloading finish.
+      🔒 <strong>Privacy:</strong> Files are processed locally in your browser. They are not uploaded to a FileMitra server. Keep this tab open until processing and downloads finish.
     </div>
   </section>
 </main>
@@ -535,248 +337,250 @@ footer{
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 
 <script>
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-let currentTool='image-compress';
-let imageFiles=[];
-let pdfFiles=[];
-let previewToken=0;
-let workingPdfBytes=null;
+let currentTool = 'image-compress';
+let imageFiles = [];
+let pdfFiles = [];
+let previewToken = 0;
+let workingPdfBytes = null;
 
-$('year').textContent=new Date().getFullYear();
+$('year').textContent = new Date().getFullYear();
 
-if(window.pdfjsLib){
-  pdfjsLib.GlobalWorkerOptions.workerSrc=
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
     'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 }
 
-const toolInfo={
-  'image-compress':['Image Compressor','Reduce image file size by adjusting quality and output format.'],
-  'image-convert':['Image Converter','Convert images between JPG, PNG and WebP formats.'],
-  'image-resize':['Image Resizer','Resize images to the dimensions you need.'],
-  'pdf-merge':['Merge PDF','Combine two or more PDF files into one document.'],
-  'pdf-split':['Extract PDF Pages','Select page numbers or ranges to create a new PDF.'],
-  'pdf-rotate':['Rotate PDF','Preview and rotate selected PDF pages.']
+const toolInfo = {
+  'image-compress': ['Image Compressor', 'Reduce image file size by adjusting quality and output format.'],
+  'image-convert':  ['Image Converter',  'Convert images between JPG, PNG and WebP formats.'],
+  'image-resize':   ['Image Resizer',    'Resize images to the dimensions you need.'],
+  'pdf-merge':      ['Merge PDF',        'Combine two or more PDF files into one document.'],
+  'pdf-split':      ['Extract PDF Pages','Select page numbers or ranges to create a new PDF.'],
+  'pdf-rotate':     ['Rotate PDF',       'Preview and rotate selected PDF pages.']
 };
 
-function setTool(tool){
-  currentTool=tool;
+const processLabels = {
+  'image-compress': 'Compress images',
+  'image-convert':  'Convert images',
+  'image-resize':   'Resize images',
+  'pdf-merge':      'Merge PDFs',
+  'pdf-split':      'Extract pages',
+  'pdf-rotate':     'Apply rotation'
+};
 
-  document.querySelectorAll('.tool').forEach(x=>
-    x.classList.toggle('active',x.dataset.tool===tool)
+function isPdfTool(tool) {
+  return tool.startsWith('pdf-');
+}
+
+function setTool(tool) {
+  currentTool = tool;
+  const pdf = isPdfTool(tool);
+
+  document.querySelectorAll('.tool').forEach(x =>
+    x.classList.toggle('active', x.dataset.tool === tool)
+  );
+  document.querySelectorAll('.tab').forEach(x =>
+    x.classList.toggle('active', x.dataset.tool === tool)
   );
 
-  document.querySelectorAll('.tab').forEach(x=>
-    x.classList.toggle('active',x.dataset.tool===tool)
-  );
+  $('toolTitle').textContent = toolInfo[tool][0];
+  $('toolDesc').textContent = toolInfo[tool][1];
 
-  $('toolTitle').textContent=toolInfo[tool][0];
-  $('toolDesc').textContent=toolInfo[tool][1];
+  $('tabs').classList.toggle('hidden', pdf);
+  $('imageControls').classList.toggle('hidden', pdf);
+  $('pdfControls').classList.toggle('hidden', !pdf);
 
-  const isPdf=tool.startsWith('pdf-');
+  $('compressControls').classList.toggle('hidden', tool !== 'image-compress');
+  $('convertControls').classList.toggle('hidden', tool !== 'image-convert');
+  $('resizeControls').classList.toggle('hidden', tool !== 'image-resize');
 
-  $('tabs').classList.toggle('hidden',isPdf);
-  $('imageControls').classList.toggle('hidden',isPdf);
-  $('pdfControls').classList.toggle('hidden',!isPdf);
+  $('mergeControls').classList.toggle('hidden', tool !== 'pdf-merge');
+  $('splitControls').classList.toggle('hidden', tool !== 'pdf-split');
+  $('rotateControls').classList.toggle('hidden', tool !== 'pdf-rotate');
 
-  $('mergeControls').classList.toggle('hidden',tool!=='pdf-merge');
-  $('splitControls').classList.toggle('hidden',tool!=='pdf-split');
-  $('rotateControls').classList.toggle('hidden',tool!=='pdf-rotate');
+  $('fileInput').accept = pdf
+    ? 'application/pdf'
+    : 'image/jpeg,image/png,image/webp';
+  $('fileInput').multiple = tool === 'pdf-merge' || !pdf;
 
-  $('fileInput').accept=isPdf
-    ?'application/pdf'
-    :'image/jpeg,image/png,image/webp';
+  $('fileHint').textContent = pdf
+    ? 'PDF files only'
+    : 'JPG, PNG or WebP images · Multiple files supported';
+  $('dropTitle').textContent = pdf
+    ? 'Choose PDF files or drop them here'
+    : 'Choose images or drop them here';
 
-  $('fileInput').multiple=tool==='pdf-merge'||!isPdf;
-
-  $('fileHint').textContent=isPdf
-    ?'PDF files only'
-    :'JPG, PNG or WebP images · Multiple files supported';
-
-  $('drop').querySelector('strong').textContent=isPdf
-    ?'Choose PDF files or drop them here'
-    :'Choose images or drop them here';
-
-  $('compressControls').classList.toggle('hidden',tool==='image-resize');
-  $('resizeControls').classList.toggle('hidden',tool!=='image-resize');
-
-  $('processImages').textContent=
-    tool==='image-compress'?'Compress images':
-    tool==='image-convert'?'Convert images':
-    'Resize images';
-
-  $('processPdf').textContent=
-    tool==='pdf-merge'?'Merge PDFs':
-    tool==='pdf-rotate'?'Apply Rotation':
-    'Extract pages';
+  $('processImages').textContent = processLabels[tool];
+  $('processPdf').textContent = processLabels[tool];
 
   clearAll();
 }
 
-document.querySelectorAll('[data-tool]').forEach(el=>{
-  el.addEventListener('click',()=>setTool(el.dataset.tool));
+document.querySelectorAll('[data-tool]').forEach(el => {
+  el.addEventListener('click', () => setTool(el.dataset.tool));
 });
 
-function showStatus(msg,type=''){
-  const s=$('status');
-  s.textContent=msg;
-  s.className='status show '+type;
+function showStatus(msg, type = '') {
+  const s = $('status');
+  s.textContent = msg;
+  s.className = 'status show ' + type;
 }
 
-function clearAll(){
-  imageFiles=[];
-  pdfFiles=[];
+function clearAll() {
+  imageFiles = [];
+  pdfFiles = [];
+  workingPdfBytes = null;
   previewToken++;
 
-  workingPdfBytes=null;
+  $('fileInput').value = '';
+  $('fileList').textContent = 'No files selected';
+
+  $('processImages').disabled = true;
+  $('processPdf').disabled = true;
   $('downloadRotatedPdf').classList.add('hidden');
 
-  $('fileInput').value='';
-  $('fileList').textContent='No files selected';
-
-  $('processImages').disabled=true;
-  $('processPdf').disabled=true;
-
-  $('pdfPreview').innerHTML='';
+  $('pdfPreview').innerHTML = '';
   $('pdfPreviewSection').classList.add('hidden');
-  $('rotatePages').value='all';
+  $('rotatePages').value = 'all';
 
-  $('status').className='status';
+  $('status').className = 'status';
 }
 
-$('clearImages').onclick=clearAll;
-$('clearPdf').onclick=clearAll;
+$('clearImages').onclick = clearAll;
+$('clearPdf').onclick = clearAll;
 
-$('drop').onclick=()=> $('fileInput').click();
+// Drop zone opens the picker (keyboard + mouse)
+$('drop').addEventListener('click', () => $('fileInput').click());
+$('drop').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    $('fileInput').click();
+  }
+});
 
-$('fileInput').addEventListener('change',e=>{
+$('fileInput').addEventListener('change', e => {
   loadFiles(e.target.files);
 });
 
-async function loadFiles(files){
+$('drop').addEventListener('dragover', e => {
+  e.preventDefault();
+  $('drop').classList.add('drag');
+});
+$('drop').addEventListener('dragleave', () => {
+  $('drop').classList.remove('drag');
+});
+$('drop').addEventListener('drop', e => {
+  e.preventDefault();
+  $('drop').classList.remove('drag');
+  loadFiles(e.dataTransfer.files);
+});
 
-  if(currentTool.startsWith('pdf-')){
-    pdfFiles=[...files].filter(f=>
-      f.type==='application/pdf' ||
-      f.name.toLowerCase().endsWith('.pdf')
+async function loadFiles(files) {
+  if (isPdfTool(currentTool)) {
+    const picked = [...files].filter(f =>
+      f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')
     );
 
-    if(currentTool==='pdf-rotate' && pdfFiles.length>1){
-      pdfFiles=pdfFiles.slice(0,1);
-      showStatus('Only one PDF can be rotated at a time. The first selected file will be used.','');
+    if (files.length && !picked.length) {
+      showStatus('No PDF files found. Please choose PDF files.', 'bad');
     }
 
-  }else{
-    imageFiles=[...files].filter(f=>f.type.startsWith('image/'));
+    // Rotate and extract work on one file; merge accepts many.
+    pdfFiles = currentTool === 'pdf-merge' ? picked : picked.slice(0, 1);
+
+    if (currentTool !== 'pdf-merge' && picked.length > 1) {
+      showStatus('Only one PDF can be used for this tool. The first file is selected.', '');
+    }
+  } else {
+    imageFiles = [...files].filter(f => f.type.startsWith('image/'));
+
+    if (files.length && !imageFiles.length) {
+      showStatus('No supported images found. Please choose JPG, PNG or WebP files.', 'bad');
+    }
   }
 
-  const arr=currentTool.startsWith('pdf-')
-    ?pdfFiles
-    :imageFiles;
+  const list = isPdfTool(currentTool) ? pdfFiles : imageFiles;
 
-  $('fileList').innerHTML=arr.length
-    ?arr.map(f=>
-      `<div class="fileitem">
-        <span>${escapeHtml(f.name)}</span>
-        <span>${formatBytes(f.size)}</span>
-      </div>`
-    ).join('')
-    :'No supported files selected';
+  $('fileList').innerHTML = list.length
+    ? list.map(f => `
+        <div class="fileitem">
+          <span>${escapeHtml(f.name)}</span>
+          <span>${formatBytes(f.size)}</span>
+        </div>`).join('')
+    : 'No files selected';
 
-  $('processImages').disabled=!imageFiles.length;
-  $('processPdf').disabled=!pdfFiles.length;
+  $('processImages').disabled = !imageFiles.length;
+  $('processPdf').disabled = isPdfTool(currentTool)
+    ? (currentTool === 'pdf-merge' ? pdfFiles.length < 2 : pdfFiles.length !== 1)
+    : true;
 
-  if(files.length && !arr.length){
-    showStatus('No supported files found. Please choose a supported file.','bad');
-  }
-
-  if(currentTool==='pdf-rotate' && pdfFiles.length===1){
-
-    workingPdfBytes=new Uint8Array(
-      await pdfFiles[0].arrayBuffer()
-    );
-
-    $('downloadRotatedPdf').classList.add('hidden');
-
-    await renderPdfPreview(workingPdfBytes,'all');
-
-    showStatus(
-      'PDF loaded. Select the pages you want to rotate.',
-      'good'
-    );
-
-  }else{
-    workingPdfBytes=null;
-    $('downloadRotatedPdf').classList.add('hidden');
-    $('pdfPreviewSection').classList.add('hidden');
-    $('pdfPreview').innerHTML='';
+  if (currentTool === 'pdf-rotate' && pdfFiles.length === 1) {
+    try {
+      workingPdfBytes = new Uint8Array(await pdfFiles[0].arrayBuffer());
+      $('downloadRotatedPdf').classList.add('hidden');
+      await renderPdfPreview(workingPdfBytes, 'all');
+      showStatus('PDF loaded. Select the pages you want to rotate.', 'good');
+    } catch (e) {
+      showStatus('Could not read PDF: ' + e.message, 'bad');
+    }
+  } else if (currentTool === 'pdf-split' && pdfFiles.length === 1) {
+    showStatus('PDF loaded. Enter the pages to extract, then click Extract pages.', 'good');
   }
 }
 
-async function renderPdfPreview(source,selectedValue='all'){
+async function renderPdfPreview(source, selectedValue = 'all') {
+  const token = ++previewToken;
+  const container = $('pdfPreview');
 
-  const token=++previewToken;
-  const container=$('pdfPreview');
-
-  container.innerHTML='Loading PDF pages...';
+  container.innerHTML = 'Loading PDF pages…';
   $('pdfPreviewSection').classList.remove('hidden');
 
-  try{
-    if(!window.pdfjsLib){
-      throw new Error('PDF preview engine did not load. Check internet.');
+  try {
+    if (!window.pdfjsLib) {
+      throw new Error('PDF preview engine did not load. Check your internet connection.');
     }
 
-    const data=source instanceof Uint8Array
-      ?new Uint8Array(source)
-      :new Uint8Array(await source.arrayBuffer());
+    const data = source instanceof Uint8Array
+      ? new Uint8Array(source)
+      : new Uint8Array(await source.arrayBuffer());
 
-    const pdf=await pdfjsLib.getDocument({data}).promise;
+    const pdf = await pdfjsLib.getDocument({ data }).promise;
+    if (token !== previewToken) return;
 
-    if(token!==previewToken)return;
+    const selected = new Set(getSelectedPageIndexes(selectedValue, pdf.numPages));
+    container.innerHTML = '';
 
-    const selected=new Set(
-      getSelectedPageIndexes(selectedValue,pdf.numPages)
-    );
+    for (let i = 1; i <= pdf.numPages; i++) {
+      if (token !== previewToken) return;
 
-    container.innerHTML='';
+      const page = await pdf.getPage(i);
+      const viewport = page.getViewport({ scale: 0.35 });
 
-    for(let i=1;i<=pdf.numPages;i++){
+      const card = document.createElement('div');
+      card.className = 'pdf-page';
 
-      if(token!==previewToken)return;
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
 
-      const page=await pdf.getPage(i);
-      const viewport=page.getViewport({scale:0.35});
-
-      const card=document.createElement('div');
-      card.className='pdf-page';
-
-      const canvas=document.createElement('canvas');
-      const context=canvas.getContext('2d');
-
-      canvas.width=Math.ceil(viewport.width);
-      canvas.height=Math.ceil(viewport.height);
-
-      const label=document.createElement('label');
-      const checkbox=document.createElement('input');
-
-      checkbox.type='checkbox';
-      checkbox.checked=selected.has(i-1);
-      checkbox.value=i;
+      const label = document.createElement('label');
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.value = i;
+      checkbox.checked = selected.has(i - 1);
 
       label.appendChild(checkbox);
-      label.appendChild(document.createTextNode(' Page '+i));
+      label.appendChild(document.createTextNode(' Page ' + i));
 
-      checkbox.addEventListener('change',()=>{
-        const checked=[
-          ...container.querySelectorAll('.pdf-page input:checked')
-        ].map(x=>Number(x.value));
-
-        $('rotatePages').value=checked.length
-          ?checked.join(',')
-          :'';
+      checkbox.addEventListener('change', () => {
+        const checked = [...container.querySelectorAll('.pdf-page input:checked')]
+          .map(x => Number(x.value));
+        $('rotatePages').value = checked.join(',');
       });
 
       card.appendChild(canvas);
@@ -784,433 +588,296 @@ async function renderPdfPreview(source,selectedValue='all'){
       container.appendChild(card);
 
       await page.render({
-        canvasContext:context,
+        canvasContext: canvas.getContext('2d'),
         viewport
       }).promise;
     }
 
-    if(token!==previewToken)return;
-
-    $('rotatePages').value=selectedValue;
-
-  }catch(e){
-    if(token===previewToken){
-      container.innerHTML='';
-      showStatus('Could not preview PDF: '+e.message,'bad');
+    if (token !== previewToken) return;
+    $('rotatePages').value = selectedValue;
+  } catch (e) {
+    if (token === previewToken) {
+      container.innerHTML = '';
+      showStatus('Could not preview PDF: ' + e.message, 'bad');
     }
   }
 }
 
-function escapeHtml(s){
-  return s.replace(/[&<>"']/g,c=>({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
 }
 
-function formatBytes(n){
-  if(n<1024)return n+' B';
-  if(n<1048576)return (n/1024).toFixed(1)+' KB';
-  return (n/1048576).toFixed(2)+' MB';
+function formatBytes(n) {
+  if (n < 1024) return n + ' B';
+  if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+  return (n / 1048576).toFixed(2) + ' MB';
 }
 
-$('drop').addEventListener('dragover',e=>{
-  e.preventDefault();
-  $('drop').classList.add('drag');
-});
-
-$('drop').addEventListener('dragleave',()=>{
-  $('drop').classList.remove('drag');
-});
-
-$('drop').addEventListener('drop',e=>{
-  e.preventDefault();
-  $('drop').classList.remove('drag');
-  loadFiles(e.dataTransfer.files);
-});
-
-function downloadBlob(blob,name){
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-
-  a.href=url;
-  a.download=name;
-
+function downloadBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
   document.body.appendChild(a);
   a.click();
   a.remove();
-
-  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
-function outName(name,ext){
-  return name.replace(/\.[^.]+$/,'')+'.'+ext;
+function outName(name, ext) {
+  return name.replace(/\.[^.]+$/, '') + '.' + ext;
 }
 
-function loadImage(file){
-  return new Promise((res,rej)=>{
-    const url=URL.createObjectURL(file);
-    const img=new Image();
-
-    img.onload=()=>{
-      URL.revokeObjectURL(url);
-      res(img);
-    };
-
-    img.onerror=()=>{
-      URL.revokeObjectURL(url);
-      rej(new Error('Could not read '+file.name));
-    };
-
-    img.src=url;
+function loadImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Could not read ' + file.name)); };
+    img.src = url;
   });
 }
 
-function canvasBlob(canvas,type,q){
-  return new Promise((res,rej)=>{
+function canvasBlob(canvas, type, quality) {
+  return new Promise((resolve, reject) => {
     canvas.toBlob(
-      b=>b
-        ?res(b)
-        :rej(new Error('This image format could not be created by your browser.')),
+      b => b ? resolve(b) : reject(new Error('This image format could not be created by your browser.')),
       type,
-      q
+      quality
     );
   });
 }
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // IMAGE PROCESSING
-$('processImages').onclick=async()=>{
-  const btn=$('processImages');
-  btn.disabled=true;
+$('processImages').onclick = async () => {
+  const btn = $('processImages');
+  btn.disabled = true;
 
-  let done=0;
-  let totalBefore=imageFiles.reduce((s,f)=>s+f.size,0);
-  let totalAfter=0;
+  let totalBefore = 0;
+  let totalAfter = 0;
+  let done = 0;
 
-  try{
-    for(const file of imageFiles){
-      const img=await loadImage(file);
-      const canvas=document.createElement('canvas');
+  try {
+    let outType;
+    let quality = 0.92;
 
-      let w=img.naturalWidth;
-      let h=img.naturalHeight;
-
-      if(currentTool==='image-resize'){
-        const tw=parseInt($('width').value,10);
-        const th=parseInt($('height').value,10);
-        const ratio=$('keepRatio').checked;
-
-        if(!tw&&!th){
-          throw new Error('Enter a width or height for resizing.');
-        }
-
-        if((tw&&tw<1)||(th&&th<1)){
-          throw new Error('Width and height must be positive numbers.');
-        }
-
-        if(ratio){
-          const scale=tw&&th
-            ?Math.min(tw/w,th/h)
-            :tw?tw/w:th/h;
-
-          w=Math.max(1,Math.round(w*scale));
-          h=Math.max(1,Math.round(h*scale));
-
-        }else{
-          w=tw||w;
-          h=th||h;
-        }
-
-        if(w>12000||h>12000){
-          throw new Error('Maximum output dimension is 12,000 pixels.');
-        }
-      }
-
-      canvas.width=w;
-      canvas.height=h;
-
-      const ctx=canvas.getContext('2d');
-
-      const type=currentTool==='image-compress'
-        ?$('imgFormat').value
-        :currentTool==='image-convert'
-          ?'image/'+$('imgFormat').value.split('/')[1]
-          :(file.type==='image/png'?'image/png':'image/jpeg');
-
-      if(type==='image/jpeg'){
-        ctx.fillStyle='#ffffff';
-        ctx.fillRect(0,0,w,h);
-      }
-
-      ctx.drawImage(img,0,0,w,h);
-
-      const q=currentTool==='image-compress'
-        ?parseFloat($('quality').value)
-        :.88;
-
-      const blob=await canvasBlob(canvas,type,q);
-
-      const ext=type.split('/')[1]==='jpeg'
-        ?'jpg'
-        :type.split('/')[1];
-
-      downloadBlob(blob,outName(file.name,ext));
-
-      totalAfter+=blob.size;
-      done++;
+    if (currentTool === 'image-compress') {
+      outType = $('imgFormat').value;
+      quality = parseFloat($('quality').value);
+    } else if (currentTool === 'image-convert') {
+      outType = $('convertFormat').value;
+      quality = 0.92;
     }
 
-    const pct=totalBefore
-      ?Math.max(0,Math.round((1-totalAfter/totalBefore)*100))
-      :0;
+    // Validate resize inputs once, before processing
+    let tw = 0, th = 0, keepRatio = true;
+    if (currentTool === 'image-resize') {
+      tw = parseInt($('width').value, 10) || 0;
+      th = parseInt($('height').value, 10) || 0;
+      keepRatio = $('keepRatio').checked;
+
+      if (!tw && !th) throw new Error('Enter a width or height for resizing.');
+      if (tw < 0 || th < 0) throw new Error('Width and height must be positive numbers.');
+      if (tw > 12000 || th > 12000) throw new Error('Maximum output dimension is 12,000 pixels.');
+    }
+
+    for (const file of imageFiles) {
+      totalBefore += file.size;
+      const img = await loadImage(file);
+
+      let w = img.naturalWidth;
+      let h = img.naturalHeight;
+      let type = outType;
+
+      if (currentTool === 'image-resize') {
+        if (keepRatio) {
+          const scale = tw && th ? Math.min(tw / w, th / h) : tw ? tw / w : th / h;
+          w = Math.max(1, Math.round(w * scale));
+          h = Math.max(1, Math.round(h * scale));
+        } else {
+          w = tw || w;
+          h = th || h;
+        }
+        type = file.type; // keep the original format when resizing
+        quality = 0.92;
+      }
+
+      if (w > 12000 || h > 12000) {
+        throw new Error('Output would exceed 12,000 pixels. Choose a smaller size.');
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+
+      // JPEG has no transparency, so fill white first
+      if (type === 'image/jpeg') {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.drawImage(img, 0, 0, w, h);
+
+      const blob = await canvasBlob(canvas, type, quality);
+      const ext = type === 'image/jpeg' ? 'jpg' : type.split('/')[1];
+
+      downloadBlob(blob, outName(file.name, ext));
+      totalAfter += blob.size;
+      done++;
+
+      // Stagger downloads so browsers do not block them
+      if (imageFiles.length > 1) await sleep(400);
+    }
+
+    const pct = totalBefore
+      ? Math.round((1 - totalAfter / totalBefore) * 100)
+      : 0;
 
     showStatus(
-      `Finished ${done} image(s). Original total: ${formatBytes(totalBefore)}. Output total: ${formatBytes(totalAfter)}. ${totalAfter<=totalBefore?'Approximate size reduction':'Output is larger than original'}: ${Math.abs(pct)}%. Downloads should appear in your browser downloads.`,
+      `Finished ${done} image(s). Original total: ${formatBytes(totalBefore)}. ` +
+      `Output total: ${formatBytes(totalAfter)}. ` +
+      (pct >= 0
+        ? `Approximate size reduction: ${pct}%.`
+        : `Output is ${Math.abs(pct)}% larger than the original.`) +
+      ' Downloads should appear in your browser downloads.',
       'good'
     );
-
-  }catch(e){
-    showStatus(e.message,'bad');
-
-  }finally{
-    btn.disabled=!imageFiles.length;
+  } catch (e) {
+    showStatus(e.message, 'bad');
+  } finally {
+    btn.disabled = !imageFiles.length;
   }
 };
 
 // PAGE SELECTION HELPER
-function getSelectedPageIndexes(value,total){
+function getSelectedPageIndexes(value, total) {
+  value = value.trim().toLowerCase();
 
-  value=value.trim().toLowerCase();
-
-  if(value==='all'){
-    return Array.from({length:total},(_,i)=>i);
+  if (value === 'all') {
+    return Array.from({ length: total }, (_, i) => i);
+  }
+  if (!value) {
+    throw new Error('Enter the pages to use, or type "all".');
   }
 
-  if(!value){
-    throw new Error('Enter the pages to rotate.');
-  }
+  const indexes = new Set();
 
-  const indexes=new Set();
-
-  for(const part of value.split(',')){
-
-    const match=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
-
-    if(!match){
+  for (const part of value.split(',')) {
+    const match = part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+    if (!match) {
       throw new Error('Invalid pages. Use all, 1,3 or 2-5.');
     }
 
-    const start=Number(match[1]);
-    const end=Number(match[2]||match[1]);
+    const start = Number(match[1]);
+    const end = Number(match[2] || match[1]);
 
-    if(start<1||end<start||end>total){
+    if (start < 1 || end < start || end > total) {
       throw new Error(`Invalid page range. This PDF has ${total} pages.`);
     }
 
-    for(let p=start;p<=end;p++){
-      indexes.add(p-1);
-    }
+    for (let p = start; p <= end; p++) indexes.add(p - 1);
   }
 
-  return [...indexes].sort((a,b)=>a-b);
+  return [...indexes].sort((a, b) => a - b);
 }
 
 // PDF PROCESSING
-$('processPdf').onclick=async()=>{
-  const btn=$('processPdf');
-  btn.disabled=true;
+$('processPdf').onclick = async () => {
+  const btn = $('processPdf');
+  btn.disabled = true;
 
-  try{
-    if(!window.PDFLib){
+  try {
+    if (!window.PDFLib) {
       throw new Error('PDF engine did not load. Check your internet connection and reload this page.');
     }
+    const { PDFDocument, degrees } = PDFLib;
 
-    const {PDFDocument}=PDFLib;
+    // MERGE
+    if (currentTool === 'pdf-merge') {
+      if (pdfFiles.length < 2) throw new Error('Select at least two PDF files to merge.');
 
-    // MERGE PDF
-    if(currentTool==='pdf-merge'){
-
-      if(pdfFiles.length<2){
-        throw new Error('Select at least two PDF files to merge.');
+      const merged = await PDFDocument.create();
+      for (const file of pdfFiles) {
+        const src = await PDFDocument.load(await file.arrayBuffer());
+        const pages = await merged.copyPages(src, src.getPageIndices());
+        pages.forEach(p => merged.addPage(p));
       }
-
-      const merged=await PDFDocument.create();
-
-      for(const file of pdfFiles){
-        const src=await PDFDocument.load(
-          await file.arrayBuffer()
-        );
-
-        const pages=await merged.copyPages(
-          src,
-          src.getPageIndices()
-        );
-
-        pages.forEach(p=>merged.addPage(p));
-      }
-
-      const output=await merged.save();
 
       downloadBlob(
-        new Blob([output],{type:'application/pdf'}),
+        new Blob([await merged.save()], { type: 'application/pdf' }),
         'filemitra-merged.pdf'
       );
-
-      showStatus(
-        `Successfully merged ${pdfFiles.length} PDF files.`,
-        'good'
-      );
+      showStatus(`Successfully merged ${pdfFiles.length} PDF files.`, 'good');
     }
 
-    // ROTATE SELECTED PDF PAGES
-    else if(currentTool==='pdf-rotate'){
+    // ROTATE
+    else if (currentTool === 'pdf-rotate') {
+      if (!workingPdfBytes) throw new Error('Select a PDF file first.');
 
-      if(pdfFiles.length!==1 || !workingPdfBytes){
-        throw new Error('Select exactly one PDF file.');
-      }
+      const pdf = await PDFDocument.load(workingPdfBytes);
+      const angle = Number($('rotation').value);
+      const pages = pdf.getPages();
+      const indexes = getSelectedPageIndexes($('rotatePages').value, pages.length);
 
-      const pdf=await PDFDocument.load(
-        new Uint8Array(workingPdfBytes)
-      );
+      if (!indexes.length) throw new Error('Select at least one page.');
 
-      const angle=Number($('rotation').value);
-
-      if(![90,180,270].includes(angle)){
-        throw new Error('Select a valid rotation angle.');
-      }
-
-      const pages=pdf.getPages();
-
-      const selectedValue=$('rotatePages').value;
-
-      const indexes=getSelectedPageIndexes(
-        selectedValue,
-        pages.length
-      );
-
-      if(!indexes.length){
-        throw new Error('Select at least one page.');
-      }
-
-      indexes.forEach(index=>{
-        const page=pages[index];
-        const current=page.getRotation().angle;
-
-        const newAngle=((current+angle)%360+360)%360;
-
-        page.setRotation(PDFLib.degrees(newAngle));
+      indexes.forEach(i => {
+        const page = pages[i];
+        const current = page.getRotation().angle;
+        page.setRotation(degrees((current + angle) % 360));
       });
 
-      workingPdfBytes=await pdf.save();
+      workingPdfBytes = await pdf.save();
 
       $('downloadRotatedPdf').classList.remove('hidden');
-
-      await renderPdfPreview(
-        workingPdfBytes,
-        selectedValue
-      );
+      await renderPdfPreview(workingPdfBytes, $('rotatePages').value);
 
       showStatus(
-        `Successfully rotated ${indexes.length} of ${pages.length} pages by ${angle}°. Preview updated. Click Download Rotated PDF when ready.`,
+        `Rotated ${indexes.length} of ${pages.length} page(s) by ${angle}°. Preview updated. Click "Download rotated PDF" when ready.`,
         'good'
       );
     }
 
-    // EXTRACT PDF PAGES
-    else if(currentTool==='pdf-split'){
+    // EXTRACT
+    else if (currentTool === 'pdf-split') {
+      if (pdfFiles.length !== 1) throw new Error('Select exactly one PDF file.');
 
-      if(pdfFiles.length!==1){
-        throw new Error('Select exactly one PDF file.');
-      }
+      const src = await PDFDocument.load(await pdfFiles[0].arrayBuffer());
+      const count = src.getPageCount();
+      const indexes = getSelectedPageIndexes($('pages').value || '', count);
 
-      const ranges=$('pages').value.trim();
-
-      if(!ranges){
-        throw new Error('Enter pages, for example 1,3-5.');
-      }
-
-      const src=await PDFDocument.load(
-        await pdfFiles[0].arrayBuffer()
-      );
-
-      const count=src.getPageCount();
-      const indexes=[];
-
-      for(const part of ranges.split(',')){
-        const m=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
-
-        if(!m){
-          throw new Error('Invalid page range. Use a format such as 1,3-5.');
-        }
-
-        const a=Number(m[1]);
-        const b=Number(m[2]||m[1]);
-
-        if(a<1||b<a||b>count){
-          throw new Error(`Page range ${part} is outside this PDF (1–${count}).`);
-        }
-
-        for(let p=a;p<=b;p++){
-          if(!indexes.includes(p-1)){
-            indexes.push(p-1);
-          }
-        }
-      }
-
-      const out=await PDFDocument.create();
-
-      const pages=await out.copyPages(src,indexes);
-      pages.forEach(p=>out.addPage(p));
-
-      const output=await out.save();
+      const out = await PDFDocument.create();
+      const pages = await out.copyPages(src, indexes);
+      pages.forEach(p => out.addPage(p));
 
       downloadBlob(
-        new Blob([output],{type:'application/pdf'}),
-        outName(pdfFiles[0].name,'pages.pdf')
+        new Blob([await out.save()], { type: 'application/pdf' }),
+        outName(pdfFiles[0].name, 'pages.pdf')
       );
-
-      showStatus(
-        `Extracted ${indexes.length} page(s) from a ${count}-page PDF.`,
-        'good'
-      );
+      showStatus(`Extracted ${indexes.length} page(s) from a ${count}-page PDF.`, 'good');
     }
-
-  }catch(e){
-    showStatus(e.message||'PDF processing failed.','bad');
-
-  }finally{
-    btn.disabled=!pdfFiles.length;
+  } catch (e) {
+    showStatus(e.message || 'PDF processing failed.', 'bad');
+  } finally {
+    btn.disabled = isPdfTool(currentTool)
+      ? (currentTool === 'pdf-merge' ? pdfFiles.length < 2 : pdfFiles.length !== 1)
+      : true;
   }
 };
 
 // DOWNLOAD ROTATED PDF
-$('downloadRotatedPdf').addEventListener('click',()=>{
-
-  if(!workingPdfBytes || !pdfFiles.length){
-    showStatus('Please rotate a PDF first.','bad');
+$('downloadRotatedPdf').addEventListener('click', () => {
+  if (!workingPdfBytes || !pdfFiles.length) {
+    showStatus('Please rotate a PDF first.', 'bad');
     return;
   }
-
-  const originalName=pdfFiles[0].name.replace(/\.pdf$/i,'');
-
-  downloadBlob(
-    new Blob([new Uint8Array(workingPdfBytes)],{
-      type:'application/pdf'
-    }),
-    originalName+'-rotated.pdf'
-  );
-
-  showStatus(
-    'Your rotated PDF has been downloaded successfully.',
-    'good'
-  );
-});
-
-$('fileInput').addEventListener('click',e=>{
-  e.target.value='';
+  const name = pdfFiles[0].name.replace(/\.pdf$/i, '') + '-rotated.pdf';
+  downloadBlob(new Blob([workingPdfBytes], { type: 'application/pdf' }), name);
+  showStatus('Your rotated PDF has been downloaded.', 'good');
 });
 
 setTool('image-compress');
