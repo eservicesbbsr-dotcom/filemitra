@@ -509,6 +509,7 @@ footer{
 
       <div class="controls">
         <button class="btn" id="processPdf" disabled>Process PDF</button>
+        <button class="btn hidden" id="downloadRotatedPdf" type="button">Download Rotated PDF</button>
         <button class="btn secondary" id="clearPdf" type="button">Clear</button>
       </div>
     </div>
@@ -543,6 +544,7 @@ let currentTool='image-compress';
 let imageFiles=[];
 let pdfFiles=[];
 let previewToken=0;
+let workingPdfBytes=null;
 
 $('year').textContent=new Date().getFullYear();
 
@@ -608,7 +610,7 @@ function setTool(tool){
 
   $('processPdf').textContent=
     tool==='pdf-merge'?'Merge PDFs':
-    tool==='pdf-rotate'?'Rotate PDF':
+    tool==='pdf-rotate'?'Apply Rotation':
     'Extract pages';
 
   clearAll();
@@ -628,6 +630,9 @@ function clearAll(){
   imageFiles=[];
   pdfFiles=[];
   previewToken++;
+
+  workingPdfBytes=null;
+  $('downloadRotatedPdf').classList.add('hidden');
 
   $('fileInput').value='';
   $('fileList').textContent='No files selected';
@@ -689,14 +694,29 @@ async function loadFiles(files){
   }
 
   if(currentTool==='pdf-rotate' && pdfFiles.length===1){
-    await renderPdfPreview(pdfFiles[0]);
+
+    workingPdfBytes=new Uint8Array(
+      await pdfFiles[0].arrayBuffer()
+    );
+
+    $('downloadRotatedPdf').classList.add('hidden');
+
+    await renderPdfPreview(workingPdfBytes,'all');
+
+    showStatus(
+      'PDF loaded. Select the pages you want to rotate.',
+      'good'
+    );
+
   }else{
+    workingPdfBytes=null;
+    $('downloadRotatedPdf').classList.add('hidden');
     $('pdfPreviewSection').classList.add('hidden');
     $('pdfPreview').innerHTML='';
   }
 }
 
-async function renderPdfPreview(file){
+async function renderPdfPreview(source,selectedValue='all'){
 
   const token=++previewToken;
   const container=$('pdfPreview');
@@ -709,13 +729,17 @@ async function renderPdfPreview(file){
       throw new Error('PDF preview engine did not load. Check internet.');
     }
 
-    const data=await file.arrayBuffer();
+    const data=source instanceof Uint8Array
+      ?new Uint8Array(source)
+      :new Uint8Array(await source.arrayBuffer());
 
-    const pdf=await pdfjsLib.getDocument({
-      data:new Uint8Array(data)
-    }).promise;
+    const pdf=await pdfjsLib.getDocument({data}).promise;
 
     if(token!==previewToken)return;
+
+    const selected=new Set(
+      getSelectedPageIndexes(selectedValue,pdf.numPages)
+    );
 
     container.innerHTML='';
 
@@ -739,7 +763,7 @@ async function renderPdfPreview(file){
       const checkbox=document.createElement('input');
 
       checkbox.type='checkbox';
-      checkbox.checked=true;
+      checkbox.checked=selected.has(i-1);
       checkbox.value=i;
 
       label.appendChild(checkbox);
@@ -767,12 +791,7 @@ async function renderPdfPreview(file){
 
     if(token!==previewToken)return;
 
-    $('rotatePages').value='all';
-
-    showStatus(
-      `PDF loaded successfully. ${pdf.numPages} page(s) available for preview.`,
-      'good'
-    );
+    $('rotatePages').value=selectedValue;
 
   }catch(e){
     if(token===previewToken){
@@ -1049,12 +1068,12 @@ $('processPdf').onclick=async()=>{
     // ROTATE SELECTED PDF PAGES
     else if(currentTool==='pdf-rotate'){
 
-      if(pdfFiles.length!==1){
+      if(pdfFiles.length!==1 || !workingPdfBytes){
         throw new Error('Select exactly one PDF file.');
       }
 
       const pdf=await PDFDocument.load(
-        await pdfFiles[0].arrayBuffer()
+        new Uint8Array(workingPdfBytes)
       );
 
       const angle=Number($('rotation').value);
@@ -1065,8 +1084,10 @@ $('processPdf').onclick=async()=>{
 
       const pages=pdf.getPages();
 
+      const selectedValue=$('rotatePages').value;
+
       const indexes=getSelectedPageIndexes(
-        $('rotatePages').value,
+        selectedValue,
         pages.length
       );
 
@@ -1083,15 +1104,17 @@ $('processPdf').onclick=async()=>{
         page.setRotation(PDFLib.degrees(newAngle));
       });
 
-      const output=await pdf.save();
+      workingPdfBytes=await pdf.save();
 
-      downloadBlob(
-        new Blob([output],{type:'application/pdf'}),
-        outName(pdfFiles[0].name,'rotated.pdf')
+      $('downloadRotatedPdf').classList.remove('hidden');
+
+      await renderPdfPreview(
+        workingPdfBytes,
+        selectedValue
       );
 
       showStatus(
-        `Successfully rotated ${indexes.length} of ${pages.length} pages by ${angle}°. Your updated PDF has been downloaded.`,
+        `Successfully rotated ${indexes.length} of ${pages.length} pages by ${angle}°. Preview updated. Click Download Rotated PDF when ready.`,
         'good'
       );
     }
@@ -1162,6 +1185,29 @@ $('processPdf').onclick=async()=>{
     btn.disabled=!pdfFiles.length;
   }
 };
+
+// DOWNLOAD ROTATED PDF
+$('downloadRotatedPdf').addEventListener('click',()=>{
+
+  if(!workingPdfBytes || !pdfFiles.length){
+    showStatus('Please rotate a PDF first.','bad');
+    return;
+  }
+
+  const originalName=pdfFiles[0].name.replace(/\.pdf$/i,'');
+
+  downloadBlob(
+    new Blob([new Uint8Array(workingPdfBytes)],{
+      type:'application/pdf'
+    }),
+    originalName+'-rotated.pdf'
+  );
+
+  showStatus(
+    'Your rotated PDF has been downloaded successfully.',
+    'good'
+  );
+});
 
 $('fileInput').addEventListener('click',e=>{
   e.target.value='';
