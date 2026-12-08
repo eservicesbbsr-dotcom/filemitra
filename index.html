@@ -42,13 +42,15 @@ main{padding:26px 20px 60px}
 }
 button.card{cursor:pointer;transition:.15s}
 button.card:hover{border-color:#93c5fd;transform:translateY(-2px)}
-button.card.active{border:2px solid var(--blue);padding:16px;background:#eff6ff}
+button.card.active{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue);background:#eff6ff}
 .ico{
   width:42px;height:42px;border-radius:12px;background:#eff6ff;color:#1d4ed8;
   display:grid;place-items:center;font-size:22px;margin-bottom:10px;
 }
 .card h3{margin:0 0 4px;font-size:16px}
 .card p{margin:0;color:var(--muted);font-size:13px}
+.card .ttl{display:block;margin:0 0 4px;font-size:16px;font-weight:700}
+.card .desc{display:block;margin:0;color:var(--muted);font-size:13px}
 .soon{display:inline-block;margin-top:10px;font-size:11px;color:#64748b;background:#f1f5f9;padding:3px 8px;border-radius:99px}
 
 .workspace{
@@ -155,33 +157,33 @@ footer{padding:24px 20px;text-align:center;color:var(--muted);font-size:13px}
   <div class="grid" id="toolGrid">
     <button class="card tool active" type="button" data-tool="image-compress">
       <span class="ico">▧</span>
-      <h3>Image Compressor</h3>
-      <p>Reduce JPG, PNG and WebP file size</p>
+      <span class="ttl">Image Compressor</span>
+      <span class="desc">Reduce JPG, PNG and WebP file size</span>
     </button>
     <button class="card tool" type="button" data-tool="image-convert">
       <span class="ico">⇄</span>
-      <h3>Image Converter</h3>
-      <p>Convert JPG, PNG and WebP formats</p>
+      <span class="ttl">Image Converter</span>
+      <span class="desc">Convert JPG, PNG and WebP formats</span>
     </button>
     <button class="card tool" type="button" data-tool="image-resize">
       <span class="ico">↗</span>
-      <h3>Image Resizer</h3>
-      <p>Change image width and height</p>
+      <span class="ttl">Image Resizer</span>
+      <span class="desc">Change image width and height</span>
     </button>
     <button class="card tool" type="button" data-tool="pdf-merge">
       <span class="ico">▤</span>
-      <h3>Merge PDF</h3>
-      <p>Combine multiple PDF files</p>
+      <span class="ttl">Merge PDF</span>
+      <span class="desc">Combine multiple PDF files</span>
     </button>
     <button class="card tool" type="button" data-tool="pdf-split">
       <span class="ico">▥</span>
-      <h3>Extract PDF Pages</h3>
-      <p>Save selected pages as a new PDF</p>
+      <span class="ttl">Extract PDF Pages</span>
+      <span class="desc">Save selected pages as a new PDF</span>
     </button>
     <button class="card tool" type="button" data-tool="pdf-rotate">
       <span class="ico">↻</span>
-      <h3>Rotate PDF</h3>
-      <p>Preview and rotate selected PDF pages</p>
+      <span class="ttl">Rotate PDF</span>
+      <span class="desc">Preview and rotate selected PDF pages</span>
     </button>
     <div class="card">
       <span class="ico">▶</span>
@@ -464,15 +466,17 @@ $('drop').addEventListener('keydown', e => {
 });
 
 $('fileInput').addEventListener('change', e => {
-  loadFiles(e.target.files);
+  const picked = [...e.target.files];
+  e.target.value = ''; // lets the user pick the same file again
+  loadFiles(picked);
 });
 
 $('drop').addEventListener('dragover', e => {
   e.preventDefault();
   $('drop').classList.add('drag');
 });
-$('drop').addEventListener('dragleave', () => {
-  $('drop').classList.remove('drag');
+$('drop').addEventListener('dragleave', e => {
+  if (!$('drop').contains(e.relatedTarget)) $('drop').classList.remove('drag');
 });
 $('drop').addEventListener('drop', e => {
   e.preventDefault();
@@ -520,13 +524,16 @@ async function loadFiles(files) {
     : true;
 
   if (currentTool === 'pdf-rotate' && pdfFiles.length === 1) {
+    const file = pdfFiles[0];
     try {
-      workingPdfBytes = new Uint8Array(await pdfFiles[0].arrayBuffer());
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      if (pdfFiles[0] !== file) return; // selection changed while reading
+      workingPdfBytes = bytes;
       $('downloadRotatedPdf').classList.add('hidden');
       await renderPdfPreview(workingPdfBytes, 'all');
       showStatus('PDF loaded. Select the pages you want to rotate.', 'good');
     } catch (e) {
-      showStatus('Could not read PDF: ' + e.message, 'bad');
+      showStatus('Could not read PDF: ' + friendlyError(e), 'bad');
     }
   } else if (currentTool === 'pdf-split' && pdfFiles.length === 1) {
     showStatus('PDF loaded. Enter the pages to extract, then click Extract pages.', 'good');
@@ -598,9 +605,17 @@ async function renderPdfPreview(source, selectedValue = 'all') {
   } catch (e) {
     if (token === previewToken) {
       container.innerHTML = '';
-      showStatus('Could not preview PDF: ' + e.message, 'bad');
+      showStatus('Could not preview PDF: ' + friendlyError(e), 'bad');
     }
   }
+}
+
+function friendlyError(e) {
+  const msg = (e && e.message) || '';
+  if (/encrypt|password/i.test(msg)) {
+    return 'This PDF is password-protected and cannot be processed here.';
+  }
+  return msg;
 }
 
 function escapeHtml(s) {
@@ -723,6 +738,9 @@ $('processImages').onclick = async () => {
       ctx.drawImage(img, 0, 0, w, h);
 
       const blob = await canvasBlob(canvas, type, quality);
+      if (blob.type !== type) {
+        throw new Error(`Your browser cannot save ${file.name} as ${type.split('/')[1].toUpperCase()}. Choose a different output format.`);
+      }
       const ext = type === 'image/jpeg' ? 'jpg' : type.split('/')[1];
 
       downloadBlob(blob, outName(file.name, ext));
@@ -861,7 +879,7 @@ $('processPdf').onclick = async () => {
       showStatus(`Extracted ${indexes.length} page(s) from a ${count}-page PDF.`, 'good');
     }
   } catch (e) {
-    showStatus(e.message || 'PDF processing failed.', 'bad');
+    showStatus(friendlyError(e) || 'PDF processing failed.', 'bad');
   } finally {
     btn.disabled = isPdfTool(currentTool)
       ? (currentTool === 'pdf-merge' ? pdfFiles.length < 2 : pdfFiles.length !== 1)
